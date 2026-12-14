@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anadolu Yolculuğu</title>
+    <link rel="stylesheet" href="/css/stil.css?v=5.5">
+    <link rel="stylesheet" href="/css/oyun.css?v=6.2">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "/js/vendor/three/three.module.js",
+            "three/addons/": "/js/vendor/three/addons/"
+        }
+    }
+    </script>
+</head>
+<body class="oyun-govde">
+
+    <!-- RDR2 FASIL (CHAPTER) GEÇİŞ KARTI PERDESİ -->
+    <div id="fasilPerdesi" class="fasil-perdesi">
+        <div id="fasilUstEtiket" class="fasil-ust-etiket">FASIL I · 1968</div>
+        <div class="fasil-cizgi"></div>
+        <div id="fasilAnaBaslik" class="fasil-ana-baslik">DERSAADET İSTANBUL</div>
+        <div class="fasil-cizgi"></div>
+        <div id="fasilAltMekan" class="fasil-alt-mekan">Haydarpaşa İskelesi</div>
+    </div>
+
+    <!-- RDR2 2.39:1 SİYAH SİNEMA BANTLARI (LETTERBOX) VE FİLM ALTYAZISI -->
+    <div id="letterboxUst" class="rdr-letterbox-ust">
+        <div id="dedeKameraEtiketRozet" class="dede-kamera-etiket-rozet">BAHAR 1968 · TAVAN ARASI</div>
+    </div>
+
+    <!-- DEDE SİNEMATİK GİRİŞİ: SAĞ ÜST ATLA (SKIP) BUTONU, KAMERA KESME (CUT) VE HARİTA GEÇİŞ PERDELERİ -->
+    <button type="button" id="dedeUstAtlaBtn" class="dede-ust-atla-btn" onclick="sinemaAtla()" title="Giriş Sahnesini Atla (ESC)">
+        <span>Atla</span>
+        <span class="dede-ust-atla-tus">ESC</span>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="5 4 15 12 5 20 5 4"></polygon>
+            <line x1="19" y1="5" x2="19" y2="19"></line>
+        </svg>
+    </button>
+    <div id="dedeKesmePerdesi" class="dede-kesme-perdesi" aria-hidden="true"></div>
+    <div id="dedeHaritaGecisPerdesi" class="dede-harita-gecis-perdesi" aria-hidden="true"></div>
+
+    <div id="letterboxAlt" class="rdr-letterbox-alt">
+        <div class="rdr-altyazi-orta-kutu">
+            <p class="rdr-altyazi-metin">
+                <span id="rdrKonusanAd" class="rdr-konusan-ad">SEYYAH KEMAL DEDE:</span>
+                <span id="rdrAltyaziMetin"><span id="rdrAltyaziGorunen"></span><span id="rdrYaziciImlec" class="rdr-yazici-imlec" aria-hidden="true"></span><span id="rdrAltyaziGizli" class="rdr-altyazi-gizli" aria-hidden="true"></span></span>
+            </p>
+            <div id="dedeOyuncuYanitSatiri" class="dede-oyuncu-yanit-satiri">
+                <!-- Tekli ilerleme butonu (açılış, tepki cümleleri ve final) -->
+                <button type="button" id="dedeOyuncuYanitBtn" class="dede-oyuncu-yanit-btn" onclick="dedeYanitTiklandi(event)">
+                    <span class="dede-yanit-ikon" aria-hidden="true">✦</span>
+                    <span id="dedeOyuncuYanitMetin">Dinliyorum dede</span>
+                    <span class="dede-yanit-ok" aria-hidden="true">→</span>
+                </button>
+
+                <!-- Karşılıklı Etkileşimli Diyalog Seçenekleri (2 Seçenekli) -->
+                <div id="dedeSecenekGrubu" class="dede-secenek-grubu" role="group" aria-label="Diyalog Seçenekleri">
+                    <button type="button" id="dedeSecenekBtn0" class="dede-secenek-btn" onclick="dedeSecenekSec(0, event)">
+                        <span class="dede-secenek-tus">1</span>
+                        <span id="dedeSecenekMetin0" class="dede-secenek-metin"></span>
+                    </button>
+                    <button type="button" id="dedeSecenekBtn1" class="dede-secenek-btn" onclick="dedeSecenekSec(1, event)">
+                        <span class="dede-secenek-tus">2</span>
+                        <span id="dedeSecenekMetin1" class="dede-secenek-metin"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="rdr-kose-kontroller">
+            <button type="button" class="rdr-tus-komut" onclick="tamEkranDegistir()" title="Tam Ekran Modu">
+                <span class="rdr-tus-kutu">F</span> Tam Ekran
+            </button>
+            <button type="button" class="rdr-tus-komut" id="rdrSesDinleBtn" onclick="sinemaSesiTekrarDinle()">
+                <span class="rdr-tus-kutu">R</span> Sesi Dinle
+            </button>
+            <button type="button" class="rdr-tus-komut rdr-standart-sinema-tus" onclick="sinemaAtla()">
+                <span class="rdr-tus-kutu">ESC</span> Atla
+            </button>
+            <button type="button" class="rdr-tus-komut rdr-standart-sinema-tus" onclick="sinemaIlerle()">
+                <span class="rdr-tus-kutu">SPACE</span> <span id="rdrIleriEtiket">Devam Et</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Sol Üst Yüzen Oyun Göstergesi (HUD) -->
+    <div class="yuzen-hud-sol" id="ustSolHud">
+        <div class="hud-amblem" style="cursor:pointer;" onclick="haritayaDon()" title="Haritaya Dön">A</div>
+        <div>
+            <div style="font-family:'Cormorant Garamond',serif; font-weight:700; font-size:1.18rem; line-height:1; color:#FAF5EB;" id="ustOyuncuAdi">
+                Gezgin
+            </div>
+            <div style="font-size:0.73rem; color:var(--altin-acik); margin-top:2px;" id="ustOyuncuMemleket">
+                Anadolu
+            </div>
+        </div>
+        <div class="hud-ayirici"></div>
+        <div class="hud-para-kutu" onclick="magazaModalAc()" title="Yol Harçlığı — Mağazayı Aç">
+            🪙 <span id="ustPara">0</span> ₺
+        </div>
+        <div class="hud-ayirici"></div>
+        <div style="font-weight:700; font-size:0.92rem; color:#FAF5EB;" title="Kazanılan Yıldızlar">
+            <span style="color:var(--altin-acik);">★</span> <span id="ustYildiz">0/15</span>
+        </div>
+    </div>
+
+    <!-- Sağ Üst Yüzen Oyun Kontrolleri -->
+    <div class="yuzen-hud-sag" id="ustSagHud">
+        <button id="ustHaritaBtn" class="btn btn-cam" onclick="haritayaDon()">Harita</button>
+        <button class="btn btn-magaza-hud" onclick="magazaModalAc()" title="Kostüm ve Görünüm Mağazası">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span>Mağaza</span>
+        </button>
+        <button class="btn btn-cam" onclick="dedeAcilisSahnesiniOynat(true)">Hikâye (Dede)</button>
+        <button class="btn btn-cam" onclick="pasaportEkraniniAc()">Pasaport (<span id="ustMuhur">0/5</span>)</button>
+        <button class="btn btn-cam" onclick="siralamaEkraniniAc()">Sıralama</button>
+        <a id="adminBaglantisi" href="/admin.html" class="btn btn-altin" style="display:none; padding:8px 15px; font-size:0.83rem;">
+            Yönetici
+        </a>
+        <button id="geceModuDugmesi" type="button" class="btn btn-cam btn-gece-modu" onclick="geceModuDegistir()" title="Gece Modu Aç / Kapat (2x Altın)" aria-pressed="false">
+            <span id="geceModuIkon" class="gece-modu-ikon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="4.5"></circle>
+                    <line x1="12" y1="2" x2="12" y2="4.5"></line>
+                    <line x1="12" y1="19.5" x2="12" y2="22"></line>
+                    <line x1="4.93" y1="4.93" x2="6.7" y2="6.7"></line>
+                    <line x1="17.3" y1="17.3" x2="19.07" y2="19.07"></line>
+                    <line x1="2" y1="12" x2="4.5" y2="12"></line>
+                    <line x1="19.5" y1="12" x2="22" y2="12"></line>
+                    <line x1="4.93" y1="19.07" x2="6.7" y2="17.3"></line>
+                    <line x1="17.3" y1="6.7" x2="19.07" y2="4.93"></line>
+                </svg>
+            </span>
+            <span id="geceModuEtiket">Gece Modu (2x Altın)</span>
+        </button>
+        <button id="tamEkranDugmesi" class="btn btn-cam btn-tam-ekran" onclick="tamEkranDegistir()" title="Tam Ekran Modu (Kısayol: F)">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+            <span id="tamEkranEtiket">Tam Ekran</span>
+        </button>
+        <button id="sesDugmesi" class="btn btn-cam" onclick="sesDegistir()" title="Müzik ve Ses">🔊</button>
+        <button class="btn btn-cam" onclick="cikisYap()">Çıkış</button>
+    </div>
+
+    <!-- ============================================================
+         SAHNE 1: RDR2 CEVİZ MASA HARİTASI + SİNEMATİK KAMERA ZOOM
+         ============================================================ -->
+    <section id="sahneHarita" class="sahne">
+        <div id="haritaKameraDunya" class="harita-kamera-dunya">
+            <div class="harita-gece-atmosfer" aria-hidden="true"></div>
+            <div class="harita-bulut-katmani"></div>
+            <svg class="harita-rota-svg" id="rotaSvg" viewBox="0 0 1000 562.5" preserveAspectRatio="none"></svg>
+            <div id="sehirPinleri"></div>
+
+            <!-- Harita Üzerindeki Anadolu Ekspresi Buharlı Lokomotifi -->
+            <div id="haritaTrenIkon" class="harita-tren-ikon" style="left:25.5%; top:27.8%;">
+                <svg viewBox="0 0 72 48" width="58" height="40">
+                    <rect x="8" y="16" width="46" height="20" rx="4" fill="#6E1B16" stroke="#E2BE74" stroke-width="2"/>
+                    <rect x="12" y="8" width="18" height="12" rx="2" fill="#18120E" stroke="#E2BE74" stroke-width="1.5"/>
+                    <rect x="44" y="6" width="7" height="12" rx="2" fill="#18120E"/>
+                    <circle cx="48" cy="3" r="4" fill="rgba(255,248,230,0.72)"/>
+                    <polygon points="54,22 66,36 54,36" fill="#C89B42"/>
+                    <circle cx="18" cy="38" r="6" fill="#18120E" stroke="#E2BE74" stroke-width="2"/>
+                    <circle cx="34" cy="38" r="6" fill="#18120E" stroke="#E2BE74" stroke-width="2"/>
+                    <circle cx="48" cy="38" r="5" fill="#18120E" stroke="#E2BE74" stroke-width="2"/>
+                </svg>
+            </div>
+        </div>
+        <div class="sinema-vinyet"></div>
+
+        <div id="haritaGeceRozeti" class="harita-gece-rozeti" aria-live="polite">
+            <span class="harita-gece-rozet-ikon" aria-hidden="true">🌙</span>
+            <span>Gece Modu Aktif: <strong>2x Altın</strong></span>
+        </div>
+
+        <div class="harita-alt-bilgi">
+            <span>Bir durağa tıklayarak <strong>Anadolu Ekspresi</strong> ile sefere çık</span>
+            <button id="finalHaritaDugmesi" class="btn btn-altin" style="display:none; padding:6px 16px; font-size:0.84rem;" onclick="dedeFinalSahnesiniOynat()">
+                ✦ Son Fasıl: Dedenin Vedası
+            </button>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SAHNE 2: SİNEMATİK ARA SAHNE & ÇOK AÇILI DEDE FİLM AÇILIŞI
+         ============================================================ -->
+    <section id="sahneDiyalog" class="sahne">
+        <div id="diyalogSahneResmi" class="rdr-ara-sahne-resim"></div>
+
+        <!-- Dede RDR2 / RE Tarzı Oynak El Kameralı, Sıfır-Blur GPU Sinematik Sahnesi -->
+        <div id="dedeSinemaKapsayici" class="dede-sinema-kapsayici" aria-hidden="true">
+            <div id="dedeKameraRig" class="dede-kamera-rig">
+                <div class="dede-sinema-sahne-cerceve">
+                    <div id="dedeSahneKatmani" class="dede-katman-sahne"></div>
+                    <div id="dedeHuzmeKatmani" class="dede-katman-huzme"></div>
+                    <div id="dedeSicakIsikKatmani" class="dede-katman-sicak-isik"></div>
+                    <div id="dedeOdakKarartmaKatmani" class="dede-katman-odak-karartma"></div>
+                    <div id="dedePasaportIsikHalesi" class="dede-pasaport-isik-halesi"></div>
+
+                    <!-- Final Plan: Sıcak Işıkta Beliren ve Kameranın İçine Daldığı 1968 Bordo Pasaport -->
+                    <div id="dedeUzatilanPasaport" class="dede-uzatilan-pasaport">
+                        <svg viewBox="0 0 210 286" class="dede-pasaport-svg" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="bordoDeriKapak" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#8A241E"/>
+                                    <stop offset="50%" stop-color="#611512"/>
+                                    <stop offset="100%" stop-color="#3C0B09"/>
+                                </linearGradient>
+                                <linearGradient id="altinYaldiz" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#FFF0B8"/>
+                                    <stop offset="45%" stop-color="#E5B95C"/>
+                                    <stop offset="100%" stop-color="#A87620"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Kitap Sırtı ve Yaprak Kenarı -->
+                            <rect x="10" y="10" width="192" height="268" rx="12" fill="#EADBC0" opacity="0.92"/>
+                            <rect x="6" y="6" width="192" height="268" rx="12" fill="url(#bordoDeriKapak)" stroke="#2A0706" stroke-width="2.5"/>
+                            <!-- Altın Yaldız Çerçeve -->
+                            <rect x="17" y="17" width="170" height="246" rx="7" fill="none" stroke="url(#altinYaldiz)" stroke-width="1.6" stroke-opacity="0.82"/>
+                            <rect x="22" y="22" width="160" height="236" rx="5" fill="none" stroke="url(#altinYaldiz)" stroke-width="0.7" stroke-opacity="0.45"/>
+                            <!-- Başlık -->
+                            <text x="102" y="56" text-anchor="middle" fill="url(#altinYaldiz)" font-family="'Cormorant Garamond', Georgia, serif" font-size="14.5" font-weight="700" letter-spacing="2.2">TÜRKİYE</text>
+                            <text x="102" y="74" text-anchor="middle" fill="url(#altinYaldiz)" font-family="'Cormorant Garamond', Georgia, serif" font-size="12.5" font-weight="700" letter-spacing="2.4">CUMHURİYETİ</text>
+                            <!-- Ay Yıldız Kabartma -->
+                            <circle cx="96" cy="138" r="29" fill="url(#altinYaldiz)"/>
+                            <circle cx="105" cy="138" r="23.5" fill="#5D1411"/>
+                            <polygon points="124,138 139,132 132,146 132,130 139,144" fill="url(#altinYaldiz)"/>
+                            <!-- Alt Etiket -->
+                            <line x1="52" y1="198" x2="152" y2="198" stroke="url(#altinYaldiz)" stroke-width="1" stroke-opacity="0.65"/>
+                            <text x="102" y="219" text-anchor="middle" fill="url(#altinYaldiz)" font-family="'Cormorant Garamond', Georgia, serif" font-size="16" font-weight="700" letter-spacing="3.5">PASAPORT</text>
+                            <text x="102" y="238" text-anchor="middle" fill="#EBD094" font-family="'Cormorant Garamond', Georgia, serif" font-size="10.5" font-style="italic" opacity="0.85">Anadolu Seyahatnamesi · 1968</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Çok Hafif 35mm Film Greni Katmanı (Statik GPU Kaplaması — Sıfır Lag) -->
+            <div id="dedeFilmGreni" class="dede-film-greni"></div>
+
+            <!-- Canlı Geniş Plan Üzerinde Belirip Eriyen Film Açılış Başlığı -->
+            <div id="dedeFilmAcilisBaslik" class="dede-film-acilis-baslik">
+                <span class="dede-film-ust-not">BAHAR 1968 · TAVAN ARASI</span>
+                <div class="dede-film-cizgi"></div>
+                <h2 class="dede-film-ana-ad">MİRAS SANDIĞI</h2>
+                <p class="dede-film-alt-not">Seyyah Kemal Dede'nin Yarım Kalan Yolculuğu</p>
+            </div>
+        </div>
+
+        <canvas id="diyalogArkaplanCanvas"></canvas>
+        <div class="sinema-vinyet"></div>
+        <div class="ara-sahne-tiklama-alani" onclick="sinemaIlerle()" title="Devam etmek için tıkla veya Boşluk tuşuna bas"></div>
+    </section>
+
+    <!-- ============================================================
+         SAHNE 3: BİRİNCİ ŞAHIS ANADOLU EKSPRESİ TREN KOMPARTIMANI
+         ============================================================ -->
+    <section id="sahneTren" class="sahne">
+        <canvas id="trenCanvas"></canvas>
+        <div class="ara-sahne-tiklama-alani" onclick="sinemaIlerle()" title="İstasyona varmak için tıkla"></div>
+    </section>
+
+    <!-- ============================================================
+         SAHNE 4: TAM EKRAN MİNİ OYUN SAHNESİ
+         ============================================================ -->
+    <section id="sahneOyun" class="sahne">
+        <div class="tam-ekran-oyun-kapsayici">
+            <div class="oyun-ic-hud-cubugu">
+                <div class="oyun-ic-hud-sol">
+                    <div class="oyun-ic-pill" id="oyunBaslikRozet">Boğaz'da Vapur Seyri</div>
+                    <div class="oyun-ic-pill" style="color:#FF9E96;">Can: <span id="oyunHudCan">♥♥♥</span></div>
+                    <div class="oyun-ic-pill">Puan: <span id="oyunHudPuan">0</span></div>
+                    <div class="oyun-ic-pill" style="color:var(--altin-parlak);"><span id="oyunHudIlerleme">Hazır</span></div>
+                </div>
+                <div class="oyun-ic-hud-sag">
+                    <button id="oyunIciSesBtn" class="btn btn-cam" onclick="sesDegistir()" title="Müzik ve Ses">🔊</button>
+                    <button id="oyunIciTamEkranBtn" class="btn btn-cam btn-tam-ekran" onclick="tamEkranDegistir()" title="Tam Ekran (Kısayol: F)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                        <span id="oyunIciTamEkranEtiket">Tam Ekran</span>
+                    </button>
+                    <button class="btn btn-cam" onclick="haritayaDon()">✕ Haritaya Dön</button>
+                </div>
+            </div>
+
+            <canvas id="oyunCanvas"></canvas>
+            <div id="oyunKontrolIpucu" class="oyun-alt-ipucu"></div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SAHNE 5: PASAPORT DEFTERİ VE CEVİZ HATIRA VİTRİNİ
+         ============================================================ -->
+    <section id="sahnePasaport" class="sahne">
+        <div class="kaydirilabilir-panel-sahne">
+            <div class="pasaport-izgara">
+                <div class="sanat-karti pasaport-defter">
+                    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:var(--cerceve-ince); padding-bottom:14px; flex-wrap:wrap; gap:10px;">
+                        <div>
+                            <span style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--murekkep-ikincil);">
+                                Türkiye Cumhuriyeti · 1968 Seyahat Pasaportu
+                            </span>
+                            <h2 id="pasaportGezginAdi" style="font-size:1.85rem; color:var(--murekkep);">Gezgin</h2>
+                        </div>
+                        <div style="display:flex; gap:10px; align-items:center;">
+                            <span class="btn btn-altin" style="padding:7px 16px; font-size:0.86rem; cursor:default;" id="pasaportOzetRozet">0 / 5 Mühür</span>
+                            <button class="btn btn-ikincil" style="padding:7px 16px; font-size:0.86rem;" onclick="haritayaDon()">← Haritaya Dön</button>
+                        </div>
+                    </div>
+
+                    <div id="pasaportMuhurIzgara" class="muhur-izgara"></div>
+                </div>
+
+                <aside class="hatira-vitrin">
+                    <p class="el-yazisi" style="font-size:1.45rem; color:var(--altin-acik);">El Oyması Ceviz Vitrin</p>
+                    <h3 style="font-size:1.85rem; margin-bottom:6px; color:#FFFDF8;">Hatıra Dolabı</h3>
+                    <p style="font-size:0.86rem; color:rgba(251,244,230,0.75); margin-bottom:12px;">
+                        Şehirlerdeki ustalardan kazandığın yadigârlar bu vitrinde saklanır.
+                    </p>
+                    <div id="hatiraRaflari"></div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SAHNE 6: GEZGİNLER ŞEREF KÜRSÜSÜ (SIRALAMA)
+         ============================================================ -->
+    <section id="sahneSiralama" class="sahne">
+        <div class="kaydirilabilir-panel-sahne">
+            <div class="sanat-karti" style="padding:36px; max-width:900px; margin:0 auto;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                    <div>
+                        <p class="el-yazisi" style="font-size:1.45rem; color:var(--altin); margin-bottom:-4px;">Anadolu Gezginleri</p>
+                        <h2 style="font-size:2.1rem; color:var(--murekkep);">Şeref Kürsüsü ve Sıralama</h2>
+                    </div>
+                    <button class="btn btn-birincil" onclick="haritayaDon()">← Haritaya Dön</button>
+                </div>
+
+                <table class="siralama-tablo">
+                    <thead>
+                        <tr>
+                            <th>Sıra</th>
+                            <th>Gezgin</th>
+                            <th>Memleket</th>
+                            <th>Mühür</th>
+                            <th>Toplam Yıldız</th>
+                            <th>Rekor Puan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="siralamaGovde"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- SONUÇ VE PASAPORT MÜHÜR BASMA MODALI -->
+    <div id="modalSonuc" class="modal-perde">
+        <div class="sanat-karti modal-kart" style="text-align:center;">
+            <div id="sonucYildizlar" style="font-size:3rem; letter-spacing:8px; color:var(--altin); margin-bottom:6px;"></div>
+            <h2 id="sonucBaslik" style="font-size:2.2rem; color:var(--murekkep); margin-bottom:8px;"></h2>
+            <p id="sonucUstaYorumu" style="color:var(--murekkep-ikincil); font-size:1rem; max-width:480px; margin:0 auto 18px;"></p>
+
+            <div id="sonucMuhurAlani" style="display:none; margin:16px auto;">
+                <div id="sonucDamgaRozet" class="damga-rozet damga-animasyon" style="color:var(--mercan);">
+                    <span style="font-size:0.7rem; letter-spacing:0.08em; font-weight:700;">PASAPORT MÜHRÜ</span>
+                    <strong id="sonucDamgaSehir" style="font-family:'Cormorant Garamond',serif; font-size:1.35rem; margin:3px 0;"></strong>
+                    <span style="font-size:0.75rem;">✦ ONAYLANDI ✦</span>
+                </div>
+                <p id="sonucHatiraMetni" style="font-size:0.92rem; color:var(--fistik); font-weight:700;"></p>
+            </div>
+
+            <div style="display:inline-block; padding:8px 20px; border-radius:8px; background:#F2E5C6; color:#6E4B0E; font-weight:700; margin-bottom:22px;" id="sonucParaBilgisi"></div>
+
+            <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+                <button class="btn btn-ikincil" onclick="sonucKapatTekrarOyna()">↻ Tekrar Oyna</button>
+                <button class="btn btn-birincil" onclick="sonucKapatHaritayaDon()">Haritaya Dön</button>
+                <button id="sonucFinalDugmesi" class="btn btn-altin" style="display:none;" onclick="sonucKapatFinaleGit()">
+                    ✦ Son Fasıl: Dedenin Vedası
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEYYAH KOSTÜM VE GÖRÜNÜM MAĞAZASI MODALI -->
+    <div id="modalMagaza" class="modal-perde magaza-modal-perde" onclick="if(event.target===this) magazaModalKapat()">
+        <div class="rdr-koyu-kart magaza-modal-kart">
+            <div class="magaza-ust-baslik">
+                <div>
+                    <span class="magaza-ust-etiket">ANADOLU YOLCULUĞU · ÖZEL KOLEKSİYON</span>
+                    <h2 class="magaza-ana-baslik">Seyyah Kostüm Mağazası</h2>
+                    <p class="magaza-alt-aciklama">3D İstanbul Vapuru ve 3D Kapadokya Balonu için özel görünümler satın al ve kuşan.</p>
+                </div>
+                <div class="magaza-ust-sag">
+                    <div class="magaza-bakiye-rozet" title="Güncel Harçlık / Altın Bakiyesi">
+                        <span class="magaza-bakiye-ikon">🪙</span>
+                        <div>
+                            <span class="magaza-bakiye-etiket">MEVCUT BAKİYE</span>
+                            <strong class="magaza-bakiye-deger"><span id="magazaBakiye">0</span> ₺</strong>
+                        </div>
+                    </div>
+                    <button type="button" class="magaza-kapat-btn" onclick="magazaModalKapat()" title="Mağazayı Kapat (ESC)">✕</button>
+                </div>
+            </div>
+
+            <div class="magaza-sekme-satiri">
+                <div class="magaza-sekmeler">
+                    <button type="button" class="magaza-sekme-btn aktif" data-kategori="tumu" onclick="magazaKategoriSec('tumu')">✦ Tüm Kostümler (6)</button>
+                    <button type="button" class="magaza-sekme-btn" data-kategori="vapur" onclick="magazaKategoriSec('vapur')">⛴️ İstanbul Vapuru (3)</button>
+                    <button type="button" class="magaza-sekme-btn" data-kategori="balon" onclick="magazaKategoriSec('balon')">🎈 Kapadokya Balonu (3)</button>
+                </div>
+                <div id="magazaBildirim" class="magaza-bildirim"></div>
+            </div>
+
+            <div id="magazaUrunIzgara" class="magaza-urun-izgara"></div>
+        </div>
+    </div>
+
+    <script src="/js/api.js?v=5.5"></script>
+    <script src="/js/ses.js?v=5.8"></script>
+    <script src="/js/tren.js?v=5.5"></script>
+    <script src="/js/magaza.js?v=5.5"></script>
+    <script src="/js/oyunlar/TemelOyun.js?v=5.5"></script>
+    <script src="/js/oyunlar/VapurOyunu.js?v=5.5"></script>
+    <script type="module" src="/js/oyunlar/istanbul3d/VapurOyunu3D.js?v=6.2"></script>
+    <script src="/js/oyunlar/CiniOyunu.js?v=6.2"></script>
+    <script src="/js/oyunlar/BalonOyunu.js?v=5.5"></script>
+    <script type="module" src="/js/oyunlar/kapadokya3d/BalonOyunu3D.js?v=6.2"></script>
+    <script src="/js/oyunlar/BaklavaOyunu.js?v=6.2"></script>
+    <script src="/js/oyunlar/SlalomOyunu.js?v=5.6"></script>
+    <script type="module" src="/js/oyunlar/erzurum3d/SlalomOyunu3D.js?v=6.2"></script>
+    <script src="/js/uygulama.js?v=6.2"></script>
+</body>
+</html>

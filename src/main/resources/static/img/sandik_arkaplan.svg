@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640">
+  <defs>
+    <linearGradient id="atticBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2B1D14"/>
+      <stop offset="55%" stop-color="#4A3222"/>
+      <stop offset="100%" stop-color="#1E1510"/>
+    </linearGradient>
+    <linearGradient id="sunRay" x1="1" y1="0" x2="0.1" y2="0.9">
+      <stop offset="0%" stop-color="#FFE6A3" stop-opacity="0.48"/>
+      <stop offset="60%" stop-color="#E8B45A" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#E8B45A" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="walnut" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8A5734"/>
+      <stop offset="100%" stop-color="#58341C"/>
+    </linearGradient>
+    <linearGradient id="passportRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9E2F28"/>
+      <stop offset="100%" stop-color="#691B16"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="640" fill="url(#atticBg)"/>
+  <polygon points="960,0 620,0 140,640 760,640" fill="url(#sunRay)"/>
+
+  <!-- Acik Ceviz Sandik Kapagi -->
+  <path d="M170,250 L235,88 Q480,52 725,95 L775,250 Z" fill="#6E4326" stroke="#26150B" stroke-width="4"/>
+  <path d="M198,238 L252,110 Q480,78 704,116 L746,238 Z" fill="#855331" stroke="#C49533" stroke-width="2" stroke-opacity="0.5"/>
+
+  <!-- Sandik Ic Keten Kumasi -->
+  <polygon points="160,250 785,250 830,365 125,365" fill="#F5ECD9" stroke="#26150B" stroke-width="4"/>
+
+  <!-- Bordo Turkiye Pasaportu -->
+  <g transform="translate(250, 225) rotate(-11)">
+    <rect x="0" y="0" width="150" height="196" rx="10" fill="url(#passportRed)" stroke="#2E110E" stroke-width="3"/>
+    <rect x="10" y="10" width="130" height="176" rx="6" fill="none" stroke="#E5CA87" stroke-width="1.5" stroke-opacity="0.65"/>
+    <text x="75" y="48" text-anchor="middle" fill="#F6E7BE" font-family="Georgia, serif" font-size="16" font-weight="bold" letter-spacing="2">TÜRKİYE</text>
+    <circle cx="72" cy="96" r="22" fill="#F6E7BE"/>
+    <circle cx="80" cy="96" r="18" fill="#82231D"/>
+    <polygon points="95,96 107,91 102,103 102,89 107,101" fill="#F6E7BE"/>
+    <text x="75" y="152" text-anchor="middle" fill="#F6E7BE" font-family="Georgia, serif" font-size="14" letter-spacing="2">PASAPORT</text>
+  </g>
+
+  <!-- Mum Muhurlu Mektup -->
+  <g transform="translate(425, 248) rotate(5)">
+    <rect x="0" y="0" width="190" height="122" rx="6" fill="#FCF8EE" stroke="#8C7355" stroke-width="2.2"/>
+    <polyline points="4,4 95,68 186,4" fill="none" stroke="#BBA483" stroke-width="2"/>
+    <circle cx="95" cy="66" r="20" fill="#A62C25" stroke="#6E1712" stroke-width="2"/>
+    <circle cx="95" cy="66" r="14" fill="none" stroke="#F6D9B8" stroke-width="1" stroke-opacity="0.6"/>
+  </g>
+
+  <!-- Pirinc Cep Pusulasi -->
+  <g transform="translate(675, 298)">
+    <circle cx="0" cy="0" r="48" fill="#D4A23C" stroke="#5C4010" stroke-width="3"/>
+    <circle cx="0" cy="0" r="38" fill="#FAF5E6" stroke="#8A6420" stroke-width="2"/>
+    <polygon points="0,-30 7,0 0,30 -7,0" fill="#9E2F28"/>
+    <polygon points="-30,0 0,-6 30,0 0,6" fill="#184E68"/>
+    <circle cx="0" cy="0" r="5" fill="#C49533"/>
+  </g>
+
+  <!-- Sandik On Oymali Govde -->
+  <polygon points="125,365 830,365 805,545 150,545" fill="url(#walnut)" stroke="#26150B" stroke-width="4"/>
+  <rect x="452" y="352" width="52" height="62" rx="8" fill="#C49533" stroke="#4A320A" stroke-width="3"/>
+  <circle cx="478" cy="380" r="6" fill="#26150B"/>
+  <rect x="475" y="382" width="6" height="16" fill="#26150B"/>
+
+  <!-- Isik Tozcuklari -->
+  <g fill="#FFF4CC" opacity="0.75">
+    <circle cx="620" cy="140" r="3"/><circle cx="690" cy="190" r="2.2"/><circle cx="540" cy="180" r="2.5"/>
+    <circle cx="740" cy="120" r="3.5"/><circle cx="490" cy="220" r="2"/><circle cx="650" cy="240" r="2.8"/>
+  </g>
+</svg>

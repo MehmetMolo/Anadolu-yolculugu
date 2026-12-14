@@ -1,0 +1,1831 @@
+/* ==========================================================================
+   RED DEAD REDEMPTION 2 SINEMATIK OYUN MOTORU STIL KATMANI
+   - 2.39:1 Widescreen Siyah Sinema Bantlari (Letterbox) & Film Altyazisi
+   - Eskitme RDR2 Fasil (Chapter) Gecis Kartlari
+   - Ken Burns Yavas Kamera Suzulusu & Toz Zerrecikleri
+   ========================================================================== */
+
+body.oyun-govde {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: #070605;
+}
+
+/* RDR2 FASIL (CHAPTER) GECIS KARTI PERDESI */
+.fasil-perdesi {
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    background:
+        radial-gradient(circle at center, rgba(28, 20, 14, 0.94) 0%, #050403 85%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.55s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+}
+
+.fasil-perdesi.aktif {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.fasil-ust-etiket {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: var(--altin-acik);
+    margin-bottom: 14px;
+}
+
+.fasil-cizgi {
+    width: 260px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(226, 190, 116, 0.78), transparent);
+    margin: 12px auto;
+}
+
+.fasil-ana-baslik {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(2.4rem, 4.4vw, 3.8rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #FAF5EB;
+    text-shadow: 0 8px 28px rgba(0, 0, 0, 0.9);
+    animation: fasilHarfAcil 2.4s ease forwards;
+}
+
+.fasil-alt-mekan {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 1.32rem;
+    color: rgba(244, 239, 228, 0.76);
+    margin-top: 6px;
+}
+
+@keyframes fasilHarfAcil {
+    from { letter-spacing: 0.04em; opacity: 0.4; transform: scale(0.97); }
+    to   { letter-spacing: 0.11em; opacity: 1;   transform: scale(1.0); }
+}
+
+/* ============================================================
+   RDR2 2.39:1 SIYAH SINEMA BANTLARI (LETTERBOX) & FILM ALTYAZISI
+   ============================================================ */
+.rdr-letterbox-ust {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 12vh;
+    background: #000000;
+    z-index: 85;
+    transform: translateY(-102%);
+    transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+    border-bottom: 1px solid rgba(200, 155, 66, 0.16);
+}
+
+.rdr-letterbox-alt {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    min-height: 15.5vh;
+    background: #000000;
+    z-index: 85;
+    transform: translateY(102%);
+    transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+    border-top: 1px solid rgba(200, 155, 66, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 14vw 18px;
+}
+
+body.sinema-modu .rdr-letterbox-ust,
+body.sinema-modu .rdr-letterbox-alt {
+    transform: translateY(0);
+}
+
+/* Sinema modunda, level baslarken (harita zoom / fasil gecisi) ve level oynanirken ust harita HUD cubuklari gizlenir */
+body.sinema-modu .yuzen-hud-sol,
+body.sinema-modu .yuzen-hud-sag,
+body.sefer-basliyor .yuzen-hud-sol,
+body.sefer-basliyor .yuzen-hud-sag,
+body.fasil-gecis-aktif .yuzen-hud-sol,
+body.fasil-gecis-aktif .yuzen-hud-sag,
+body.oyun-modu .yuzen-hud-sol,
+body.oyun-modu .yuzen-hud-sag {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: translateY(-18px);
+}
+
+body.sefer-basliyor .harita-alt-bilgi,
+body.sefer-basliyor .harita-gece-rozeti {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* Zaten harita ekranindayken ust menude tekrar "Harita" butonu gosterilmez */
+body.harita-modu #ustHaritaBtn {
+    display: none;
+}
+
+.rdr-altyazi- kapsayici {
+    max-width: 1020px;
+    text-align: center;
+}
+
+.rdr-altyazi-metin {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(1.26rem, 1.85vw, 1.62rem);
+    font-weight: 500;
+    line-height: 1.42;
+    color: #F5F1E8;
+    text-align: center;
+    letter-spacing: 0.015em;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+}
+
+.rdr-konusan-ad {
+    color: #DFB464;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-right: 8px;
+}
+
+/* RDR2 sag alt kose tus ipuclari ([SPACE] Devam Et) */
+.rdr-kose-kontroller {
+    position: absolute;
+    right: 28px;
+    bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.rdr-tus-komut {
+    background: none;
+    border: none;
+    color: rgba(244, 239, 228, 0.82);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+}
+
+.rdr-tus-komut:hover {
+    color: var(--altin-parlak);
+}
+
+.rdr-tus-kutu {
+    padding: 2px 7px;
+    border: 1px solid rgba(244, 239, 228, 0.50);
+    border-radius: 3px;
+    font-size: 0.70rem;
+    font-weight: 700;
+    color: #FFF;
+}
+
+/* Ust Yuzen Oyun HUD Cubuklari */
+.yuzen-hud-sol {
+    position: fixed;
+    top: 18px;
+    left: 22px;
+    z-index: 65;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 18px 8px 10px;
+    border-radius: 10px;
+    background: rgba(12, 10, 8, 0.82);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(200, 155, 66, 0.44);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
+    color: var(--fildisi);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.hud-amblem {
+    width: 36px;
+    height: 36px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #7A201A, #9E2B23);
+    border: 1px solid var(--altin-acik);
+    display: grid;
+    place-items: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--altin-parlak);
+}
+
+.hud-ayirici {
+    width: 1px;
+    height: 22px;
+    background: rgba(200, 155, 66, 0.28);
+}
+
+.yuzen-hud-sag {
+    position: fixed;
+    top: 18px;
+    right: 22px;
+    z-index: 65;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* Tam Ekran Sahneler */
+.sahne {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    display: none;
+    overflow: hidden;
+}
+
+.sahne.aktif {
+    display: block;
+}
+
+/* ============================================================
+   SAHNE 1: RDR2 TABLO HARITA + SINEMATIK KAMERA YAKINLASMASI
+   ============================================================ */
+.harita-kamera-dunya {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        url('/img/harita_arkaplan.jpg') center/cover no-repeat,
+        #122634;
+    transform-origin: 50% 50%;
+    transition: transform 1.35s cubic-bezier(0.32, 0.04, 0.18, 1), filter 1.35s ease;
+}
+
+.harita-bulut-katmani {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    background:
+        radial-gradient(ellipse 320px 110px at 25% 32%, rgba(255,244,218,0.14), transparent 72%),
+        radial-gradient(ellipse 380px 130px at 72% 26%, rgba(255,244,218,0.12), transparent 74%);
+    animation: bulutSuzul 30s ease-in-out infinite alternate;
+}
+
+@keyframes bulutSuzul {
+    from { transform: translateX(-40px); }
+    to   { transform: translateX(45px); }
+}
+
+.sinema-vinyet {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+    box-shadow: inset 0 0 160px rgba(5, 4, 3, 0.78);
+}
+
+.harita-rota-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* Sehir Pinleri (Antik Pirinc & Muhur Tarzi) */
+.sehir-pin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    background: none;
+    border: none;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sehir-pin:hover {
+    transform: translate(-50%, -58%) scale(1.10);
+}
+
+.sehir-pin.kilitli {
+    filter: grayscale(0.8) brightness(0.75);
+    opacity: 0.82;
+}
+
+.pin-madalyon {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #2A2018, #120D09);
+    border: 2.5px solid var(--altin);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.68), inset 0 0 12px rgba(200, 155, 66, 0.28);
+    display: grid;
+    place-items: center;
+    font-size: 1.65rem;
+}
+
+.sehir-pin:not(.kilitli):not(.muhurlu) .pin-madalyon::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 2px solid var(--altin-parlak);
+    animation: halkaNabiz 2s infinite;
+}
+
+@keyframes halkaNabiz {
+    0%   { transform: scale(0.92); opacity: 0.95; }
+    100% { transform: scale(1.36); opacity: 0; }
+}
+
+.pin-etiket {
+    margin-top: 8px;
+    padding: 4px 16px;
+    border-radius: 6px;
+    background: rgba(10, 8, 6, 0.90);
+    border: 1px solid rgba(200, 155, 66, 0.55);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    font-size: 1.18rem;
+    letter-spacing: 0.04em;
+    color: #FAF5EB;
+    white-space: nowrap;
+}
+
+.pin-yildizlar {
+    margin-top: 3px;
+    padding: 2px 10px;
+    border-radius: 4px;
+    background: rgba(24, 18, 13, 0.88);
+    border: 1px solid rgba(200, 155, 66, 0.32);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--altin-parlak);
+}
+
+.harita-tren-ikon {
+    position: absolute;
+    z-index: 9;
+    transform: translate(-50%, -115%);
+    pointer-events: none;
+    transition: left 1.15s ease, top 1.15s ease;
+    filter: drop-shadow(0 10px 16px rgba(0,0,0,0.65));
+}
+
+.harita-alt-bilgi {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    padding: 9px 24px;
+    border-radius: 8px;
+    background: rgba(10, 8, 6, 0.84);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(200, 155, 66, 0.42);
+    color: var(--altin-parlak);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.08rem;
+    letter-spacing: 0.03em;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* ============================================================
+   HARİTA GECE MODU (2x ALTIN) BUTONU, SİNEMATİK GECE ATMOSFERİ
+   VE SICAK SARI PARLAYAN ŞEHİR IŞIKLARI
+   ============================================================ */
+.btn-gece-modu {
+    gap: 7px;
+    border-color: rgba(226, 190, 116, 0.45);
+    transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-gece-modu .gece-modu-ikon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--altin-parlak);
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+}
+
+.btn-gece-modu:hover .gece-modu-ikon {
+    transform: rotate(-14deg) scale(1.08);
+}
+
+.btn-gece-modu.aktif {
+    background: linear-gradient(135deg, rgba(11, 27, 58, 0.94) 0%, rgba(24, 52, 104, 0.96) 100%);
+    border: 1px solid rgba(255, 218, 112, 0.82);
+    color: #FFF4CC;
+    box-shadow: 0 8px 24px rgba(2, 8, 22, 0.68), 0 0 18px rgba(255, 204, 77, 0.30);
+}
+
+.btn-gece-modu.aktif .gece-modu-ikon {
+    color: #FFE066;
+    filter: drop-shadow(0 0 6px rgba(255, 216, 92, 0.85));
+}
+
+.harita-gece-atmosfer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.harita-gece-atmosfer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    mix-blend-mode: multiply;
+    background:
+        radial-gradient(ellipse 76% 64% at 50% 47%, rgba(24, 54, 104, 0.84) 0%, rgba(11, 26, 56, 0.93) 62%, rgba(5, 12, 28, 0.97) 100%);
+}
+
+.harita-gece-atmosfer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle 1.5px at 14% 16%, rgba(235, 245, 255, 0.72), transparent 100%),
+        radial-gradient(circle 1.2px at 28% 11%, rgba(255, 244, 214, 0.65), transparent 100%),
+        radial-gradient(circle 1.6px at 46% 14%, rgba(225, 240, 255, 0.70), transparent 100%),
+        radial-gradient(circle 1.3px at 63% 10%, rgba(255, 238, 198, 0.68), transparent 100%),
+        radial-gradient(circle 1.5px at 79% 15%, rgba(230, 242, 255, 0.74), transparent 100%),
+        radial-gradient(circle 1.2px at 88% 22%, rgba(225, 240, 255, 0.62), transparent 100%),
+        radial-gradient(ellipse 68% 52% at 52% 44%, rgba(46, 98, 178, 0.20) 0%, rgba(10, 25, 56, 0.42) 68%, rgba(3, 9, 24, 0.68) 100%);
+}
+
+#sahneHarita.gece-modu .harita-gece-atmosfer {
+    opacity: 1;
+}
+
+#sahneHarita.gece-modu .harita-bulut-katmani {
+    background:
+        radial-gradient(ellipse 340px 115px at 25% 32%, rgba(132, 186, 255, 0.14), transparent 72%),
+        radial-gradient(ellipse 400px 135px at 72% 26%, rgba(118, 172, 248, 0.12), transparent 74%);
+}
+
+#sahneHarita.gece-modu .sinema-vinyet {
+    box-shadow: inset 0 0 200px rgba(2, 7, 20, 0.92);
+}
+
+#sahneHarita.gece-modu .harita-rota-svg {
+    filter: drop-shadow(0 0 6px rgba(255, 208, 92, 0.48));
+}
+
+#sahneHarita.gece-modu .sehir-pin::before {
+    content: "";
+    position: absolute;
+    top: 32px;
+    left: 50%;
+    width: 138px;
+    height: 138px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+    background: radial-gradient(circle, rgba(255, 210, 84, 0.46) 0%, rgba(255, 170, 38, 0.20) 42%, rgba(255, 145, 20, 0) 74%);
+    animation: sehirGeceIsigiNabiz 3.2s ease-in-out infinite alternate;
+}
+
+#sahneHarita.gece-modu .sehir-pin.kilitli {
+    filter: grayscale(0.35) brightness(0.88);
+    opacity: 0.88;
+}
+
+#sahneHarita.gece-modu .sehir-pin.kilitli::before {
+    width: 96px;
+    height: 96px;
+    background: radial-gradient(circle, rgba(255, 196, 76, 0.22) 0%, rgba(255, 160, 36, 0.08) 46%, transparent 74%);
+}
+
+#sahneHarita.gece-modu .sehir-pin:not(.kilitli) .pin-madalyon {
+    background: radial-gradient(circle at 42% 36%, #4E3410 0%, #261807 68%, #130B03 100%);
+    border-color: #FFE074;
+    box-shadow:
+        0 0 18px rgba(255, 214, 92, 0.90),
+        0 0 42px rgba(255, 178, 42, 0.55),
+        0 12px 28px rgba(0, 0, 0, 0.78),
+        inset 0 0 16px rgba(255, 224, 120, 0.52);
+}
+
+#sahneHarita.gece-modu .sehir-pin.kilitli .pin-madalyon {
+    border-color: rgba(255, 208, 98, 0.52);
+    box-shadow:
+        0 0 12px rgba(255, 196, 74, 0.36),
+        0 10px 24px rgba(0, 0, 0, 0.75),
+        inset 0 0 10px rgba(255, 206, 96, 0.22);
+}
+
+#sahneHarita.gece-modu .sehir-pin:not(.kilitli) .pin-madalyon svg {
+    stroke: #FFE896;
+    filter: drop-shadow(0 0 5px rgba(255, 214, 90, 0.82));
+}
+
+#sahneHarita.gece-modu .sehir-pin:not(.kilitli):not(.muhurlu) .pin-madalyon::before {
+    border-color: #FFE37E;
+    box-shadow: 0 0 12px rgba(255, 214, 92, 0.75);
+}
+
+#sahneHarita.gece-modu .sehir-pin:not(.kilitli) .pin-etiket {
+    background: rgba(8, 16, 34, 0.92);
+    border-color: rgba(255, 216, 104, 0.78);
+    color: #FFF6DA;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.76), 0 0 14px rgba(255, 196, 66, 0.28);
+}
+
+#sahneHarita.gece-modu .sehir-pin:not(.kilitli) .pin-yildizlar {
+    background: rgba(12, 22, 44, 0.90);
+    border-color: rgba(255, 212, 98, 0.48);
+    color: #FFE484;
+}
+
+#sahneHarita.gece-modu .harita-tren-ikon {
+    filter: drop-shadow(0 0 12px rgba(255, 206, 86, 0.58)) drop-shadow(0 10px 16px rgba(0, 0, 0, 0.78));
+}
+
+@keyframes sehirGeceIsigiNabiz {
+    0%   { transform: translate(-50%, -50%) scale(0.92); opacity: 0.78; }
+    100% { transform: translate(-50%, -50%) scale(1.10); opacity: 1.0; }
+}
+
+.harita-gece-rozeti {
+    position: fixed;
+    top: 82px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    z-index: 22;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 20px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(8, 20, 46, 0.92) 0%, rgba(18, 40, 82, 0.94) 100%);
+    backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(255, 216, 102, 0.78);
+    box-shadow: 0 10px 28px rgba(2, 6, 18, 0.75), 0 0 22px rgba(255, 200, 72, 0.28);
+    color: #FFF4CC;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.harita-gece-rozeti strong {
+    color: #FFE066;
+    font-weight: 700;
+}
+
+.harita-gece-rozet-ikon {
+    font-size: 1rem;
+    line-height: 1;
+    filter: drop-shadow(0 0 6px rgba(255, 216, 92, 0.8));
+}
+
+#sahneHarita.gece-modu .harita-gece-rozeti {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+#sahneHarita.gece-modu .harita-alt-bilgi {
+    background: rgba(8, 16, 34, 0.88);
+    border-color: rgba(255, 212, 98, 0.48);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+}
+
+/* ============================================================
+   SAHNE 2: GERCEK RDR2 SINEMA ARA SAHNESI (KEN BURNS + TOZ ISIGI)
+   ============================================================ */
+.rdr-ara-sahne-resim {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    transform: scale(1.02);
+    animation: rdrKameraHareketi 18s ease-in-out infinite alternate;
+}
+
+@keyframes rdrKameraHareketi {
+    0%   { transform: scale(1.02) translate(0%, 0%); }
+    100% { transform: scale(1.10) translate(-1.2%, -0.8%); }
+}
+
+#diyalogArkaplanCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.ara-sahne-tiklama-alani {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    cursor: pointer;
+}
+
+/* ============================================================
+   SAHNE 3: TREN KOMPARTIMANI (RDR2 LETTERBOX ILE CERCEVELENIR)
+   ============================================================ */
+#trenCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* ============================================================
+   SAHNE 4: TAM EKRAN MINI OYUN SAHNESI
+   ============================================================ */
+.tam-ekran-oyun-kapsayici {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: #070605;
+    display: grid;
+    place-items: center;
+}
+
+#oyunCanvas {
+    width: 100vw;
+    height: 100vh;
+    display: block;
+}
+
+.oyun-ic-hud-cubugu {
+    position: absolute;
+    top: 16px;
+    left: 22px;
+    right: 22px;
+    z-index: 25;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    pointer-events: none;
+}
+
+.oyun-ic-hud-sol,
+.oyun-ic-hud-sag {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    pointer-events: auto;
+}
+
+.oyun-ic-pill {
+    padding: 8px 16px;
+    border-radius: 8px;
+    background: rgba(10, 8, 6, 0.82);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(200, 155, 66, 0.44);
+    color: var(--fildisi);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.oyun-alt-ipucu {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 25;
+    padding: 8px 22px;
+    border-radius: 8px;
+    background: rgba(10, 8, 6, 0.82);
+    border: 1px solid rgba(200, 155, 66, 0.35);
+    color: var(--fildisi);
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+/* ============================================================
+   SAHNE 5 & 6: PASAPORT, HATIRA DOLABI VE SIRALAMA
+   ============================================================ */
+.kaydirilabilir-panel-sahne {
+    position: absolute;
+    inset: 0;
+    overflow-y: auto;
+    padding: 92px 4vw 48px;
+    background:
+        radial-gradient(circle at 50% 20%, rgba(20, 15, 11, 0.78), rgba(6, 5, 4, 0.96)),
+        url('/img/harita_arkaplan.jpg') center/cover no-repeat;
+}
+
+.pasaport-izgara {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.pasaport-defter {
+    padding: 34px;
+    background: linear-gradient(180deg, #FAF5EA 0%, #EDE2CC 100%);
+}
+
+.muhur-izgara {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.muhur-sayfasi {
+    padding: 22px 16px;
+    border-radius: 12px;
+    border: 1px dashed rgba(60, 44, 28, 0.32);
+    background: rgba(255, 252, 245, 0.68);
+    text-align: center;
+}
+
+.damga-rozet {
+    width: 124px;
+    height: 124px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    border: 3px double currentColor;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-7deg);
+    padding: 10px;
+}
+
+.damga-animasyon {
+    animation: muhurVur 0.55s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+@keyframes muhurVur {
+    0%   { transform: scale(2.4) rotate(-18deg); opacity: 0; }
+    70%  { transform: scale(0.94) rotate(-6deg); opacity: 1; }
+    100% { transform: scale(1) rotate(-7deg); opacity: 1; }
+}
+
+.hatira-vitrin {
+    padding: 30px;
+    background: linear-gradient(180deg, #2E1D12 0%, #190F09 100%);
+    color: #FBF4E6;
+    border-radius: 16px;
+    border: 1.5px solid rgba(200, 155, 66, 0.52);
+    box-shadow: var(--golge-derin);
+}
+
+.hatira-raf {
+    padding: 16px;
+    margin-top: 14px;
+    border-radius: 10px;
+    background: rgba(255, 248, 234, 0.06);
+    border-bottom: 5px solid #5C3B1E;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.modal-perde {
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    background: rgba(5, 4, 3, 0.82);
+    backdrop-filter: blur(10px);
+    display: none;
+    place-items: center;
+    padding: 20px;
+}
+.modal-perde.acik { display: grid; }
+.modal-kart { width: 100%; max-width: 600px; padding: 36px; }
+
+.siralama-tablo { width: 100%; border-collapse: collapse; margin-top: 16px; }
+.siralama-tablo th, .siralama-tablo td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: var(--cerceve-ince);
+}
+
+@media (max-width: 900px) {
+    .rdr-letterbox-alt { padding: 14px 20px 44px; }
+    .pasaport-izgara { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   SEYYAH KOSTÜM VE GÖRÜNÜM MAĞAZASI (ÜST BUTON & MODERN MODAL)
+   ========================================================================== */
+.hud-para-kutu {
+    font-weight: 700;
+    font-size: 0.94rem;
+    color: var(--altin-parlak);
+    cursor: pointer;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: rgba(200, 155, 66, 0.12);
+    border: 1px solid rgba(226, 190, 116, 0.25);
+    transition: all 0.2s ease;
+}
+
+.hud-para-kutu:hover {
+    background: rgba(200, 155, 66, 0.26);
+    border-color: var(--altin-parlak);
+    transform: translateY(-1px);
+}
+
+.btn-magaza-hud {
+    background: linear-gradient(135deg, rgba(168, 120, 32, 0.92) 0%, rgba(212, 162, 58, 0.95) 100%);
+    color: #FFFDF7;
+    border: 1px solid rgba(255, 240, 194, 0.65);
+    padding: 8px 16px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.48), 0 0 16px rgba(212, 162, 58, 0.24);
+}
+
+.btn-magaza-hud:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.58), 0 0 22px rgba(246, 223, 164, 0.42);
+}
+
+.magaza-modal-perde {
+    z-index: 135;
+    background: rgba(5, 4, 4, 0.84);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.magaza-modal-kart {
+    width: 100%;
+    max-width: 1120px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px 32px 32px;
+    background:
+        radial-gradient(circle at 18% 0%, rgba(180, 128, 42, 0.16), transparent 48%),
+        radial-gradient(circle at 88% 8%, rgba(64, 118, 158, 0.14), transparent 46%),
+        rgba(14, 11, 9, 0.94);
+    border: 1px solid rgba(226, 190, 116, 0.52);
+    border-radius: 18px;
+    box-shadow: 0 32px 96px rgba(0, 0, 0, 0.86);
+    animation: magazaAcil 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes magazaAcil {
+    from { opacity: 0; transform: translateY(14px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.magaza-ust-baslik {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(200, 155, 66, 0.26);
+    flex-wrap: wrap;
+}
+
+.magaza-ust-etiket {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--altin-acik);
+    margin-bottom: 4px;
+}
+
+.magaza-ana-baslik {
+    font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+    color: #FAF5EB;
+    line-height: 1.1;
+}
+
+.magaza-alt-aciklama {
+    font-size: 0.88rem;
+    color: rgba(244, 239, 228, 0.72);
+    margin-top: 5px;
+}
+
+.magaza-ust-sag {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.magaza-bakiye-rozet {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 9px 18px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(44, 31, 14, 0.92), rgba(26, 18, 9, 0.95));
+    border: 1.5px solid rgba(235, 192, 103, 0.65);
+    box-shadow: inset 0 0 18px rgba(235, 192, 103, 0.12), 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.magaza-bakiye-ikon {
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.magaza-bakiye-etiket {
+    display: block;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: rgba(246, 223, 164, 0.78);
+}
+
+.magaza-bakiye-deger {
+    display: block;
+    font-size: 1.24rem;
+    font-weight: 700;
+    color: #FFE799;
+    letter-spacing: 0.02em;
+}
+
+.magaza-kapat-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid rgba(200, 155, 66, 0.36);
+    background: rgba(28, 22, 18, 0.85);
+    color: var(--fildisi);
+    font-size: 1.08rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.magaza-kapat-btn:hover {
+    background: rgba(143, 38, 31, 0.72);
+    border-color: #FF9E96;
+    color: #FFF;
+}
+
+.magaza-sekme-satiri {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    margin: 18px 0 20px;
+    flex-wrap: wrap;
+}
+
+.magaza-sekmeler {
+    display: inline-flex;
+    gap: 6px;
+    padding: 5px;
+    border-radius: 11px;
+    background: rgba(7, 6, 5, 0.76);
+    border: 1px solid rgba(200, 155, 66, 0.26);
+    flex-wrap: wrap;
+}
+
+.magaza-sekme-btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: rgba(244, 239, 228, 0.72);
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.magaza-sekme-btn:hover {
+    color: #FFF;
+    background: rgba(255, 248, 230, 0.06);
+}
+
+.magaza-sekme-btn.aktif {
+    background: linear-gradient(135deg, #8F671E, #C9983A);
+    color: #FFFDF8;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+.magaza-bildirim {
+    font-size: 0.83rem;
+    font-weight: 600;
+    padding: 8px 15px;
+    border-radius: 8px;
+    opacity: 0;
+    transform: translateY(-4px);
+    pointer-events: none;
+    transition: all 0.24s ease;
+}
+
+.magaza-bildirim.goster {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.magaza-bildirim.basari {
+    background: rgba(72, 110, 53, 0.32);
+    border: 1px solid rgba(134, 214, 102, 0.55);
+    color: #C8F7B0;
+}
+
+.magaza-bildirim.bilgi {
+    background: rgba(200, 155, 66, 0.22);
+    border: 1px solid rgba(246, 223, 164, 0.55);
+    color: #FFE9A6;
+}
+
+.magaza-bildirim.hata {
+    background: rgba(143, 38, 31, 0.34);
+    border: 1px solid rgba(255, 138, 128, 0.55);
+    color: #FFC0B8;
+}
+
+.magaza-urun-izgara {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+    gap: 20px;
+}
+
+.magaza-urun-kart {
+    display: flex;
+    flex-direction: column;
+    border-radius: 14px;
+    background: rgba(24, 19, 15, 0.88);
+    border: 1px solid rgba(200, 155, 66, 0.28);
+    overflow: hidden;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.magaza-urun-kart:hover {
+    transform: translateY(-4px);
+    border-color: rgba(226, 190, 116, 0.62);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.58);
+}
+
+.magaza-urun-kart.kusanildi {
+    border: 1.5px solid #F2C96B;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.62), 0 0 24px rgba(235, 192, 103, 0.20);
+}
+
+.magaza-onizleme-kutu {
+    position: relative;
+    height: 138px;
+    padding: 8px;
+    background: rgba(8, 7, 6, 0.72);
+    border-bottom: 1px solid rgba(200, 155, 66, 0.18);
+}
+
+.magaza-kategori-etiket {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 3px 9px;
+    border-radius: 5px;
+    background: rgba(8, 7, 6, 0.82);
+    border: 1px solid rgba(226, 190, 116, 0.38);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--altin-parlak);
+}
+
+.magaza-nadirlik-etiket {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: 3px 9px;
+    border-radius: 5px;
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.magaza-nadirlik-etiket.klasik {
+    background: rgba(36, 92, 120, 0.85);
+    color: #D2F0FF;
+    border: 1px solid rgba(130, 210, 255, 0.45);
+}
+
+.magaza-nadirlik-etiket.destansi {
+    background: rgba(158, 108, 24, 0.88);
+    color: #FFF2C2;
+    border: 1px solid rgba(255, 224, 130, 0.55);
+}
+
+.magaza-nadirlik-etiket.efsanevi {
+    background: linear-gradient(135deg, rgba(107, 33, 168, 0.9), rgba(180, 52, 140, 0.9));
+    color: #FCE7F3;
+    border: 1px solid rgba(240, 171, 252, 0.6);
+}
+
+.magaza-kart-govde {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 16px 18px 18px;
+}
+
+.magaza-kart-ust-satir {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.magaza-urun-ad {
+    font-size: 1.24rem;
+    font-weight: 700;
+    color: #FAF5EB;
+}
+
+.magaza-fiyat-rozet {
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(200, 155, 66, 0.18);
+    border: 1px solid rgba(226, 190, 116, 0.42);
+    color: #FFE494;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.magaza-fiyat-rozet.ucretsiz {
+    background: rgba(72, 110, 53, 0.28);
+    border-color: rgba(140, 205, 112, 0.45);
+    color: #CBEFA8;
+}
+
+.magaza-fiyat-rozet.sahip-rozet {
+    background: rgba(38, 110, 140, 0.28);
+    border-color: rgba(125, 211, 252, 0.45);
+    color: #BAE6FD;
+}
+
+.magaza-urun-aciklama {
+    font-size: 0.83rem;
+    line-height: 1.48;
+    color: rgba(244, 239, 228, 0.74);
+    margin-bottom: 16px;
+    flex: 1;
+}
+
+.magaza-kart-alt-satir {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(200, 155, 66, 0.16);
+}
+
+.magaza-palet-kutu {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.magaza-renk-nokta {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.magaza-aksiyon-btn {
+    padding: 9px 16px;
+    font-size: 0.83rem;
+    border-radius: 8px;
+}
+
+.magaza-aksiyon-btn.aktif-kusanildi {
+    background: linear-gradient(135deg, rgba(52, 108, 66, 0.92), rgba(72, 142, 88, 0.92));
+    color: #ECFFE8;
+    border: 1px solid rgba(167, 243, 208, 0.6);
+    cursor: default;
+}
+
+.magaza-aksiyon-btn.yetersiz {
+    opacity: 0.72;
+}
+
+/* ==========================================================================
+   DEDE SİNEMATİK FİLM AÇILIŞI (RDR2 / RESIDENT EVIL ATMOSFER & SIFIR LAG GPU)
+   - Sıfır filter:blur(), sıfır drop-shadow(), sıfır ağır mask-image
+   - Sadece transform: translate3d(...) scale(...) rotate(...) ve opacity
+   - Siyah Letterbox, Koyu Vinyet, Hafif 35mm Film Greni, Titreşen Sıcak Lamba
+   - Sıfır Titremeli Ön-Ölçümlü Altyazı ve Karşılıklı Seçimli Diyalog Barı
+   ========================================================================== */
+
+/* Sinematik giriş modunda RDR2 / RE tarzı siyah sinema barları (Letterbox) */
+body.dede-giris-kipi .rdr-letterbox-ust {
+    height: 10.2vh;
+    background: #000000;
+    border-bottom: 1px solid rgba(214, 174, 96, 0.20);
+    display: flex;
+    align-items: center;
+    padding: 0 34px;
+}
+
+body.dede-giris-kipi .rdr-letterbox-alt {
+    min-height: 18.2vh;
+    background: #000000;
+    border-top: 1px solid rgba(214, 174, 96, 0.22);
+    padding: 14px 11vw 16px;
+}
+
+.dede-kamera-etiket-rozet {
+    display: none;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: rgba(226, 190, 116, 0.78);
+}
+
+body.dede-giris-kipi .dede-kamera-etiket-rozet {
+    display: inline-block;
+}
+
+/* Sağ Üstte Her An Basılabilecek Zarif "Atla (Skip)" Butonu (Sıfır backdrop-filter blur) */
+.dede-ust-atla-btn {
+    position: fixed;
+    top: 18px;
+    right: 26px;
+    z-index: 168;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(14, 10, 7, 0.92);
+    border: 1px solid rgba(226, 190, 116, 0.42);
+    color: rgba(247, 241, 229, 0.92);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(0, -10px, 0);
+    transition: opacity 0.3s ease, transform 0.3s ease, border-color 0.2s ease, background-color 0.2s ease;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65);
+}
+
+body.dede-giris-kipi .dede-ust-atla-btn {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0);
+}
+
+.dede-ust-atla-btn:hover {
+    background: rgba(38, 27, 16, 0.96);
+    border-color: var(--altin-parlak);
+    color: #FFFDF7;
+}
+
+.dede-ust-atla-tus {
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    background: rgba(226, 190, 116, 0.15);
+    border: 1px solid rgba(226, 190, 116, 0.38);
+    color: var(--altin-parlak);
+}
+
+/* Altyazı Orta Kutusu ve Sıfır Titremeli Ön-Ölçümlü Daktilo Yapısı */
+.rdr-altyazi-orta-kutu {
+    max-width: 980px;
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+body.dede-giris-kipi .rdr-altyazi-metin {
+    min-height: 2.88em;
+}
+
+.rdr-altyazi-gizli {
+    opacity: 0;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Sıfır genişlikli (width: 0) imleç: açılıp kapanırken metni 1 piksel bile kaydırmaz */
+.rdr-yazici-imlec {
+    display: inline-block;
+    width: 0;
+    overflow: visible;
+    opacity: 0;
+    color: var(--altin-parlak);
+    font-weight: 400;
+    pointer-events: none;
+    vertical-align: baseline;
+}
+
+.rdr-yazici-imlec.aktif {
+    opacity: 1;
+    animation: yaziciImlecYanSon 0.62s steps(2, start) infinite;
+}
+
+.rdr-yazici-imlec::after {
+    content: "▍";
+    font-size: 0.8em;
+    margin-left: 2px;
+}
+
+@keyframes yaziciImlecYanSon {
+    0%, 100% { opacity: 0.95; }
+    50%      { opacity: 0.12; }
+}
+
+/* Oyuncu Yanıt & Karşılıklı Seçenek Satırı (Sabit min-height ile sıfır dikey zıplama) */
+.dede-oyuncu-yanit-satiri {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 46px;
+}
+
+body.dede-giris-kipi .dede-oyuncu-yanit-satiri {
+    display: flex;
+}
+
+body.dede-giris-kipi .rdr-standart-sinema-tus {
+    display: none;
+}
+
+/* Tekli İlerleme Butonu */
+.dede-oyuncu-yanit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 24px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(32, 22, 14, 0.95) 0%, rgba(18, 12, 8, 0.98) 100%);
+    border: 1px solid rgba(226, 190, 116, 0.55);
+    color: #FAF4E6;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7);
+    transform: translate3d(0, 0, 0);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background 0.2s ease, opacity 0.22s ease;
+}
+
+.dede-oyuncu-yanit-btn.gizli {
+    display: none;
+}
+
+.dede-oyuncu-yanit-btn:hover {
+    transform: translate3d(0, -2px, 0) scale(1.02);
+    border-color: #FFE49C;
+    background: linear-gradient(135deg, rgba(56, 38, 20, 0.96) 0%, rgba(30, 20, 12, 0.98) 100%);
+}
+
+.dede-oyuncu-yanit-btn.final-altin {
+    background: linear-gradient(135deg, #7E201A 0%, #AC7220 55%, #CFA03E 100%);
+    border: 1px solid #FFF0BE;
+    color: #FFFDF8;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.78);
+}
+
+.dede-oyuncu-yanit-btn.final-altin:hover {
+    transform: translate3d(0, -2px, 0) scale(1.035);
+    border-color: #FFFFFF;
+}
+
+.dede-yanit-ikon {
+    color: var(--altin-parlak);
+    font-size: 0.92rem;
+}
+
+.dede-yanit-ok {
+    color: var(--altin-acik);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.92rem;
+    transition: transform 0.2s ease;
+}
+
+.dede-oyuncu-yanit-btn:hover .dede-yanit-ok {
+    transform: translate3d(4px, 0, 0);
+}
+
+/* RDR2 / Resident Evil Tarzı 2 Seçenekli Karşılıklı Diyalog Butonları */
+.dede-secenek-grubu {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    width: 100%;
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+    transition: opacity 0.26s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dede-secenek-grubu.aktif {
+    display: flex;
+}
+
+.dede-secenek-grubu.gorunur {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+.dede-secenek-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 455px;
+    padding: 8px 18px 8px 12px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(26, 19, 13, 0.95) 0%, rgba(14, 10, 7, 0.98) 100%);
+    border: 1px solid rgba(214, 174, 96, 0.44);
+    color: #F4EFE4;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.72);
+    transform: translate3d(0, 0, 0);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background 0.2s ease;
+}
+
+.dede-secenek-btn:hover {
+    transform: translate3d(0, -2px, 0);
+    border-color: #F6DFA4;
+    background: linear-gradient(135deg, rgba(54, 37, 20, 0.96) 0%, rgba(28, 19, 11, 0.98) 100%);
+    color: #FFFFFF;
+}
+
+.dede-secenek-tus {
+    display: inline-grid;
+    place-items: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 4px;
+    background: rgba(226, 190, 116, 0.16);
+    border: 1px solid rgba(226, 190, 116, 0.52);
+    color: var(--altin-parlak);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.dede-secenek-metin {
+    display: inline-block;
+}
+
+/* Çok Katmanlı Dede Sinema Sahnesi Kapsayıcısı */
+.dede-sinema-kapsayici {
+    display: none;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: #050403;
+    z-index: 1;
+}
+
+#sahneDiyalog.dede-sinematik-sahne #diyalogSahneResmi {
+    display: none;
+}
+
+#sahneDiyalog.dede-sinematik-sahne .dede-sinema-kapsayici {
+    display: block;
+}
+
+/* Koyu Sinematik Vinyet (RDR2 / Resident Evil Chiaroscuro Köşe Karartması) */
+body.dede-giris-kipi #sahneDiyalog .sinema-vinyet {
+    z-index: 6;
+    background:
+        radial-gradient(ellipse 74% 68% at 50% 47%, transparent 40%, rgba(10, 6, 3, 0.54) 74%, rgba(2, 1, 1, 0.94) 100%);
+    box-shadow: inset 0 0 180px rgba(0, 0, 0, 0.9);
+}
+
+body.dede-giris-kipi #diyalogArkaplanCanvas {
+    z-index: 4;
+}
+
+/* Oynak El Kamerası (Handheld Camera) Rigi — Sadece GPU translate3d / scale / rotate */
+.dede-kamera-rig {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 50%;
+    will-change: transform;
+    transform: translate3d(0%, 0%, 0) scale(1.06) rotate(0deg);
+    backface-visibility: hidden;
+}
+
+/* 1376:768 (1.7917) Sabit Oranlı Tam Ekran Kaplama Çerçevesi */
+.dede-sinema-sahne-cerceve {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100vw, 179.17vh);
+    height: max(100vh, 55.81vw);
+    transform: translate3d(-50%, -50%, 0);
+    pointer-events: none;
+}
+
+/* KATMAN 1: Tek ve Cam Gibi Net Ana Sahne Görseli (Sıfır Blur, Sıfır Maske) */
+.dede-katman-sahne {
+    position: absolute;
+    inset: -5.2%;
+    background: url('/img/sahne_dede.jpg') center/100% 100% no-repeat;
+    transform: translate3d(0, 0, 0);
+}
+
+/* KATMAN 2: Tavan Arası Pencere Güneş Hüzmesi (Hafif Alfa Katmanı) */
+.dede-katman-huzme {
+    position: absolute;
+    inset: -4%;
+    background:
+        linear-gradient(127deg, rgba(255, 224, 152, 0.17) 4%, rgba(240, 182, 86, 0.08) 34%, transparent 64%);
+    pointer-events: none;
+}
+
+/* KATMAN 3: Gaz Lambası / Şömine Sıcaklığında Hafif Titreşen Işık Katmanı (rAF opacity) */
+.dede-katman-sicak-isik {
+    position: absolute;
+    inset: -4%;
+    background:
+        radial-gradient(ellipse 56% 58% at 38% 58%, rgba(255, 168, 66, 0.19) 0%, rgba(214, 106, 26, 0.09) 44%, transparent 78%),
+        radial-gradient(ellipse 36% 44% at 68% 34%, rgba(255, 190, 98, 0.10) 0%, transparent 70%);
+    opacity: 0.65;
+    will-change: opacity;
+    pointer-events: none;
+}
+
+/* KATMAN 4: Omuz Üstü / Pasaport Detay Planında Chiaroscuro Odak Spotu (Blur Yerine Sıfır-Maliyetli Opacity) */
+.dede-katman-odak-karartma {
+    position: absolute;
+    inset: -5%;
+    background:
+        radial-gradient(ellipse 24% 30% at 43.8% 62.4%, transparent 28%, rgba(8, 5, 3, 0.45) 62%, rgba(3, 2, 1, 0.78) 100%);
+    opacity: 0;
+    will-change: opacity;
+    transition: opacity 0.85s ease;
+    pointer-events: none;
+}
+
+.dede-kamera-rig.odak-pasaport .dede-katman-odak-karartma {
+    opacity: 1;
+}
+
+/* KATMAN 5: Pasaport Sıcak Altın Işık Halesi (Sadece opacity ve translate3d/scale) */
+.dede-pasaport-isik-halesi {
+    position: absolute;
+    left: 43.8%;
+    top: 62.4%;
+    width: 26%;
+    height: 40%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 218, 128, 0.46) 0%, rgba(228, 154, 52, 0.18) 42%, transparent 76%);
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale(0.82);
+    will-change: transform, opacity;
+    transition: opacity 0.85s ease, transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.dede-kamera-rig.odak-pasaport .dede-pasaport-isik-halesi {
+    opacity: 0.72;
+    transform: translate3d(-50%, -50%, 0) scale(0.96);
+}
+
+.dede-kamera-rig.odak-final .dede-pasaport-isik-halesi {
+    opacity: 0.92;
+    transform: translate3d(-50%, -50%, 0) scale(1.16);
+}
+
+.dede-kamera-rig.odak-dalis .dede-pasaport-isik-halesi {
+    opacity: 1;
+    transform: translate3d(-50%, -50%, 0) scale(2.85);
+}
+
+/* KATMAN 6: Finalde Beliren ve Kameranın İçine Daldığı 1968 Bordo Pasaport (Sıfır drop-shadow filter) */
+.dede-uzatilan-pasaport {
+    position: absolute;
+    left: 43.8%;
+    top: 62.2%;
+    width: 9.6%;
+    aspect-ratio: 210 / 286;
+    border-radius: 10px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.82);
+    transform: translate3d(-50%, -50%, 0) rotate(-30deg) scale(0.76);
+    opacity: 0;
+    will-change: transform, opacity;
+    transition:
+        opacity 0.75s ease,
+        transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.dede-pasaport-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.dede-kamera-rig.odak-final .dede-uzatilan-pasaport {
+    opacity: 1;
+    transform: translate3d(-44%, -56%, 0) rotate(-11deg) scale(1.14);
+}
+
+.dede-kamera-rig.odak-dalis .dede-uzatilan-pasaport {
+    opacity: 1;
+    transition:
+        opacity 0.4s ease,
+        transform 1.05s cubic-bezier(0.32, 0, 0.15, 1);
+    transform: translate3d(-50%, -50%, 0) rotate(0deg) scale(2.45);
+}
+
+/* Çok Hafif 35mm Film Greni Dokusu (128x128 Statik Mozaik + Sadece GPU translate3d) */
+.dede-film-greni {
+    position: absolute;
+    inset: -64px;
+    z-index: 5;
+    pointer-events: none;
+    opacity: 0.045;
+    background-repeat: repeat;
+    background-size: 128px 128px;
+    will-change: transform;
+    animation: filmGrenHareketi 0.42s steps(3, end) infinite;
+}
+
+@keyframes filmGrenHareketi {
+    0%   { transform: translate3d(0px, 0px, 0); }
+    33%  { transform: translate3d(-18px, 14px, 0); }
+    66%  { transform: translate3d(15px, -19px, 0); }
+    100% { transform: translate3d(-9px, -11px, 0); }
+}
+
+/* Geniş Planda Canlı Sahne Üzerinde Belirip Eriyen Sinematik Film Başlığı */
+.dede-film-acilis-baslik {
+    position: absolute;
+    left: 7vw;
+    top: 16vh;
+    z-index: 7;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+    transition: opacity 0.8s ease, transform 1.0s cubic-bezier(0.22, 1, 0.36, 1);
+    text-shadow: 0 6px 24px rgba(0, 0, 0, 0.92);
+}
+
+.dede-film-acilis-baslik.goster {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+.dede-film-ust-not {
+    display: block;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 0.94rem;
+    font-weight: 700;
+    letter-spacing: 0.32em;
+    color: var(--altin-acik);
+    text-transform: uppercase;
+}
+
+.dede-film-cizgi {
+    width: 190px;
+    height: 1px;
+    margin: 9px 0 10px;
+    background: linear-gradient(90deg, rgba(226, 190, 116, 0.85), transparent);
+}
+
+.dede-film-ana-ad {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(2.1rem, 3.5vw, 3.1rem);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #FAF5EB;
+    line-height: 1.05;
+}
+
+.dede-film-alt-not {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 1.16rem;
+    color: rgba(244, 239, 228, 0.82);
+    margin-top: 4px;
+}
+
+/* Kamera Açısı Kesme (Filmic Cut) Perdesi — Letterbox'ların Altında Sadece Kadrajı Karartır */
+.dede-kesme-perdesi {
+    position: fixed;
+    inset: 0;
+    z-index: 82;
+    pointer-events: none;
+    opacity: 0;
+    background: #040302;
+    will-change: opacity;
+    transition: opacity 0.19s ease;
+}
+
+.dede-kesme-perdesi.aktif {
+    opacity: 0.96;
+}
+
+/* Pasaporta Dalış -> Türkiye Haritasına Sinematik Geçiş (Fade) Perdesi */
+.dede-harita-gecis-perdesi {
+    position: fixed;
+    inset: 0;
+    z-index: 162;
+    pointer-events: none;
+    opacity: 0;
+    will-change: opacity;
+    background:
+        radial-gradient(circle at 50% 48%, rgba(255, 214, 126, 0.58) 0%, rgba(142, 82, 22, 0.62) 34%, rgba(8, 6, 4, 0.98) 74%, #040302 100%);
+    transition: opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dede-harita-gecis-perdesi.aktif {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.dede-harita-gecis-perdesi.karanlik-fade {
+    background: #050403;
+    transition: opacity 0.45s ease;
+}
+
+@media (max-width: 900px) {
+    body.dede-giris-kipi .rdr-letterbox-alt {
+        padding: 12px 16px 46px;
+    }
+    .dede-oyuncu-yanit-btn {
+        font-size: 1.02rem;
+        padding: 7px 18px;
+    }
+    .dede-secenek-grubu {
+        gap: 8px;
+    }
+    .dede-secenek-btn {
+        font-size: 0.98rem;
+        padding: 7px 12px;
+        max-width: 100%;
+    }
+    .dede-ust-atla-btn {
+        top: 12px;
+        right: 14px;
+        padding: 6px 13px;
+    }
+}

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anadolu Yolculuğu — 1968</title>
+    <link rel="stylesheet" href="/css/stil.css?v=5.3">
+</head>
+<body>
+    <div class="acilis-ust-kontroller">
+        <button type="button" id="girisTamEkranBtn" class="btn btn-cam btn-tam-ekran" onclick="girisTamEkranDegistir()" title="Tam Ekran Modu (Kısayol: F)">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+            <span id="girisTamEkranMetin">Tam Ekran</span>
+        </button>
+    </div>
+
+    <main class="sinematik-acilis-ekrani">
+        <canvas id="acilisParcacikCanvas"></canvas>
+
+        <!-- Sol RDR2 Tarzı Sinematik Başlık -->
+        <section class="sinematik-sol-baslik">
+            <span class="vitrin-rozet">ANADOLU SEYAHATNAMESİ · 1968</span>
+            <h1>Anadolu Yolculuğu</h1>
+            <p>
+                "Gençliğimde bu toprakları karış karış gezdim evladım. Tavan arasındaki ceviz sandığı aç,
+                bordo pasaportumu cebine koy ve yarım kalan yolculuğumu tamamla..."
+            </p>
+            <div class="vitrin-ozellikler">
+                <span class="vitrin-etiket">FASIL I · Dersaadet İstanbul</span>
+                <span class="vitrin-etiket">FASIL II · İznik Çini Ocakları</span>
+                <span class="vitrin-etiket">FASIL III · Göreme Şafağı</span>
+                <span class="vitrin-etiket">FASIL IV · Gaziantep Çarşısı</span>
+            </div>
+        </section>
+
+        <!-- Sağ Koyu Maun & Altın Giriş Kartı -->
+        <section class="rdr-koyu-kart giris-panel">
+            <div style="text-align:center; margin-bottom: 22px;">
+                <div style="font-family:'Cormorant Garamond',serif; font-size:0.86rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--altin-acik);">
+                    Seyyah Kayıt Defteri
+                </div>
+                <h2 style="font-size: 2.2rem; color: #FAF5EB; margin-top:4px;">Yolculuğa Başla</h2>
+            </div>
+
+            <div class="sekme-cubugu">
+                <button type="button" class="sekme-btn aktif" id="sekmeGiris" onclick="sekmeSec('giris')">Giriş Yap</button>
+                <button type="button" class="sekme-btn" id="sekmeKayit" onclick="sekmeSec('kayit')">Yeni Gezgin</button>
+            </div>
+
+            <div id="bildirimKutusu" class="bildirim"></div>
+
+            <form id="girisFormu" onsubmit="girisGonder(event)" autocomplete="off">
+                <div class="form-grup">
+                    <label for="girisKullanici">Gezgin Adı</label>
+                    <input id="girisKullanici" class="form-girdi" type="text" placeholder="Kullanıcı adın" required>
+                </div>
+                <div class="form-grup">
+                    <label for="girisSifre">Şifre</label>
+                    <input id="girisSifre" class="form-girdi" type="password" placeholder="••••••" required>
+                </div>
+                <button type="submit" class="btn btn-birincil" style="width:100%; margin-top:6px;">
+                    Maceraya Gir →
+                </button>
+                <div class="sifremi-unuttum-satir">
+                    <a href="#" class="sifremi-unuttum-baglanti" onclick="sifreModalAc(event)">Şifremi Unuttum</a>
+                </div>
+            </form>
+
+            <form id="kayitFormu" style="display:none;" onsubmit="kayitGonder(event)" autocomplete="off">
+                <div class="form-grup">
+                    <label for="kayitKullanici">Gezgin Adı</label>
+                    <input id="kayitKullanici" class="form-girdi" type="text" minlength="3" placeholder="En az 3 karakter" required>
+                </div>
+                <div class="form-grup">
+                    <label for="kayitSifre">Şifre</label>
+                    <input id="kayitSifre" class="form-girdi" type="password" minlength="4" placeholder="Örn: anadolu2026" required>
+                </div>
+                <div class="form-grup">
+                    <label for="kayitMemleket">Memleketin</label>
+                    <select id="kayitMemleket" class="form-girdi">
+                        <option value="İstanbul">İstanbul</option>
+                        <option value="İznik">İznik / Bursa</option>
+                        <option value="Kapadokya">Nevşehir / Kapadokya</option>
+                        <option value="Gaziantep">Gaziantep</option>
+                        <option value="Erzurum">Erzurum</option>
+                        <option value="Ankara">Ankara</option>
+                        <option value="İzmir">İzmir</option>
+                        <option value="Bursa">Bursa</option>
+                        <option value="Antalya">Antalya</option>
+                        <option value="Konya">Konya</option>
+                        <option value="Trabzon">Trabzon</option>
+                        <option value="Şanlıurfa">Şanlıurfa</option>
+                    </select>
+                </div>
+                <div class="form-grup">
+                    <label for="kayitGuvenlikCevabi">Kişiye Özel Güvenlik Cevabı</label>
+                    <input id="kayitGuvenlikCevabi" class="form-girdi" type="text" maxlength="120" placeholder="En sevdiğin şehir / gizli kelimen" required>
+                </div>
+                <button type="submit" class="btn btn-altin" style="width:100%; margin-top:6px;">
+                    Pasaportu Al ve Yola Çık ✦
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Şifremi Unuttum Penceresi (E-postasız) -->
+    <div id="sifreSifirlamaModal" class="sifre-modal-arkaplan" onclick="sifreModalDisTiklama(event)">
+        <div class="rdr-koyu-kart sifre-modal-kutu" role="dialog" aria-modal="true" aria-labelledby="sifreModalBaslik">
+            <div class="sifre-modal-ust">
+                <div>
+                    <div style="font-family:'Cormorant Garamond',serif; font-size:0.8rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--altin-acik);">
+                        Seyyah Doğrulaması
+                    </div>
+                    <h2 id="sifreModalBaslik" style="font-size:1.75rem; color:#FAF5EB; margin-top:2px;">Şifremi Unuttum</h2>
+                </div>
+                <button type="button" class="sifre-modal-kapat" onclick="sifreModalKapat()" title="Kapat">✕</button>
+            </div>
+
+            <div id="sifreModalBildirim" class="bildirim"></div>
+
+            <form id="sifreSifirlamaFormu" onsubmit="sifreSifirlaGonder(event)" autocomplete="off">
+                <div class="form-grup">
+                    <label for="sifirlaKullanici">Kullanıcı Adı</label>
+                    <input id="sifirlaKullanici" class="form-girdi" type="text" placeholder="Kullanıcı adın" required>
+                </div>
+                <div class="form-grup">
+                    <label for="sifirlaGuvenlikCevabi">Kişiye Özel Güvenlik Cevabı</label>
+                    <input id="sifirlaGuvenlikCevabi" class="form-girdi" type="text" placeholder="Kayıt olurken belirlediğin gizli cevap" required>
+                </div>
+                <div class="form-grup">
+                    <label for="sifirlaYeniSifre">Yeni Şifre</label>
+                    <input id="sifirlaYeniSifre" class="form-girdi" type="password" minlength="4" placeholder="En az 4 karakter" required>
+                </div>
+                <div style="display:flex; gap:10px; margin-top:10px;">
+                    <button type="button" class="btn btn-cam" style="flex:1;" onclick="sifreModalKapat()">Vazgeç</button>
+                    <button type="submit" class="btn btn-altin" style="flex:2;">Şifreyi Güncelle</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/api.js?v=5.2"></script>
+    <script src="/js/ses.js?v=5.2"></script>
+    <script>
+        api.get('/api/ben').then(k => {
+            if (k && k.id) window.location.href = '/oyun.html?v=5.2';
+        }).catch(() => {});
+
+        function tamEkranAcikMi() {
+            return !!(document.fullscreenElement || document.webkitFullscreenElement);
+        }
+
+        function girisTamEkranGuncelle() {
+            const acik = tamEkranAcikMi();
+            const btn = document.getElementById('girisTamEkranBtn');
+            const metin = document.getElementById('girisTamEkranMetin');
+            if (btn) btn.classList.toggle('aktif-tam-ekran', acik);
+            if (metin) metin.textContent = acik ? 'Küçült' : 'Tam Ekran';
+        }
+
+        function girisTamEkranDegistir() {
+            ses.tiklama();
+            if (!tamEkranAcikMi()) {
+                const kok = document.documentElement;
+                (kok.requestFullscreen ? kok.requestFullscreen() : kok.webkitRequestFullscreen && kok.webkitRequestFullscreen()).catch?.(() => {});
+            } else {
+                (document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen && document.webkitExitFullscreen()).catch?.(() => {});
+            }
+        }
+
+        document.addEventListener('fullscreenchange', girisTamEkranGuncelle);
+        document.addEventListener('webkitfullscreenchange', girisTamEkranGuncelle);
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const modal = document.getElementById('sifreSifirlamaModal');
+                if (modal && modal.classList.contains('acik')) {
+                    sifreModalKapat();
+                    return;
+                }
+            }
+            const etiket = (e.target && e.target.tagName) || '';
+            if (etiket === 'INPUT' || etiket === 'SELECT' || etiket === 'TEXTAREA') return;
+            if (e.key === 'f' || e.key === 'F') {
+                e.preventDefault();
+                girisTamEkranDegistir();
+            }
+        });
+
+        const c = document.getElementById('acilisParcacikCanvas');
+        const ctx = c.getContext('2d');
+        const tozcuklar = Array.from({ length: 48 }, () => ({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            r: 1.0 + Math.random() * 2.2,
+            vx: (Math.random() - 0.5) * 0.3,
+            vy: -0.2 - Math.random() * 0.35,
+            faz: Math.random() * 6
+        }));
+        function boyutla() { c.width = window.innerWidth; c.height = window.innerHeight; }
+        window.addEventListener('resize', boyutla);
+        boyutla();
+        (function anim() {
+            ctx.clearRect(0, 0, c.width, c.height);
+            tozcuklar.forEach(p => {
+                p.x += p.vx; p.y += p.vy; p.faz += 0.025;
+                if (p.y < -10) { p.y = c.height + 10; p.x = Math.random() * c.width; }
+                ctx.fillStyle = `rgba(246, 214, 148, ${0.18 + Math.abs(Math.sin(p.faz)) * 0.45})`;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+            });
+            requestAnimationFrame(anim);
+        })();
+
+        function bildirimGoster(mesaj, tur = 'hata') {
+            const kutu = document.getElementById('bildirimKutusu');
+            kutu.textContent = mesaj;
+            kutu.className = 'bildirim ' + tur;
+        }
+
+        function sifreModalBildirimGoster(mesaj, tur = 'hata') {
+            const kutu = document.getElementById('sifreModalBildirim');
+            kutu.textContent = mesaj;
+            kutu.className = 'bildirim ' + tur;
+        }
+
+        function sekmeSec(mod) {
+            ses.tiklama();
+            document.getElementById('bildirimKutusu').className = 'bildirim';
+            const girisMi = mod === 'giris';
+            document.getElementById('sekmeGiris').classList.toggle('aktif', girisMi);
+            document.getElementById('sekmeKayit').classList.toggle('aktif', !girisMi);
+            document.getElementById('girisFormu').style.display = girisMi ? 'block' : 'none';
+            document.getElementById('kayitFormu').style.display = girisMi ? 'none' : 'block';
+        }
+
+        function sifreModalAc(e) {
+            if (e) e.preventDefault();
+            ses.tiklama();
+            const form = document.getElementById('sifreSifirlamaFormu');
+            form.reset();
+            const girisAd = document.getElementById('girisKullanici').value.trim();
+            if (girisAd) {
+                document.getElementById('sifirlaKullanici').value = girisAd;
+            }
+            document.getElementById('sifreModalBildirim').className = 'bildirim';
+            document.getElementById('sifreSifirlamaModal').classList.add('acik');
+        }
+
+        function sifreModalKapat() {
+            ses.tiklama();
+            document.getElementById('sifreSifirlamaModal').classList.remove('acik');
+        }
+
+        function sifreModalDisTiklama(e) {
+            if (e.target && e.target.id === 'sifreSifirlamaModal') {
+                sifreModalKapat();
+            }
+        }
+
+        async function girisGonder(e) {
+            e.preventDefault();
+            ses.tiklama();
+            try {
+                await api.post('/api/auth/giris', {
+                    kullaniciAdi: document.getElementById('girisKullanici').value,
+                    sifre: document.getElementById('girisSifre').value
+                });
+                ses.zafer();
+                window.location.href = '/oyun.html?v=5.2';
+            } catch (err) {
+                ses.hasar();
+                bildirimGoster(err.message, 'hata');
+            }
+        }
+
+        async function kayitGonder(e) {
+            e.preventDefault();
+            ses.tiklama();
+            try {
+                await api.post('/api/auth/kayit', {
+                    kullaniciAdi: document.getElementById('kayitKullanici').value,
+                    sifre: document.getElementById('kayitSifre').value,
+                    memleket: document.getElementById('kayitMemleket').value,
+                    guvenlikCevabi: document.getElementById('kayitGuvenlikCevabi').value
+                });
+                ses.zafer();
+                window.location.href = '/oyun.html?v=5.2';
+            } catch (err) {
+                ses.hasar();
+                bildirimGoster(err.message, 'hata');
+            }
+        }
+
+        async function sifreSifirlaGonder(e) {
+            e.preventDefault();
+            ses.tiklama();
+            const kullaniciAdi = document.getElementById('sifirlaKullanici').value.trim();
+            const guvenlikCevabi = document.getElementById('sifirlaGuvenlikCevabi').value.trim();
+            const yeniSifre = document.getElementById('sifirlaYeniSifre').value;
+            try {
+                const yanit = await api.post('/api/auth/sifre-sifirla', {
+                    kullaniciAdi,
+                    guvenlikCevabi,
+                    yeniSifre
+                });
+                ses.zafer();
+                const mesaj = (yanit && yanit.mesaj) || 'Şifreniz başarıyla güncellendi.';
+                sifreModalBildirimGoster(mesaj, 'basari');
+                document.getElementById('girisKullanici').value = kullaniciAdi;
+                document.getElementById('girisSifre').value = '';
+                bildirimGoster(mesaj, 'basari');
+                setTimeout(() => {
+                    document.getElementById('sifreSifirlamaModal').classList.remove('acik');
+                    document.getElementById('girisSifre').focus();
+                }, 900);
+            } catch (err) {
+                ses.hasar();
+                sifreModalBildirimGoster(err.message, 'hata');
+            }
+        }
+    </script>
+</body>
+</html>

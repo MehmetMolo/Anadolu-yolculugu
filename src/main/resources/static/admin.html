@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anadolu Yolculuğu — Yönetici Stüdyosu</title>
+    <link rel="stylesheet" href="/css/stil.css">
+    <link rel="stylesheet" href="/css/oyun.css">
+</head>
+<body style="overflow-y:auto; min-height:100vh;">
+    <div class="yuzen-hud-sol">
+        <div class="hud-amblem">⚙️</div>
+        <div>
+            <div style="font-family:'Cormorant Garamond',serif; font-weight:700; font-size:1.2rem; color:#FFFDF8;">Yönetici Stüdyosu</div>
+            <div style="font-size:0.74rem; color:var(--altin-acik);">MySQL İçerik ve İstatistik Yönetimi</div>
+        </div>
+    </div>
+    <div class="yuzen-hud-sag">
+        <a href="/oyun.html?v=5.1" class="btn btn-altin" style="padding:8px 20px; font-size:0.88rem;">← Oyuna Dön</a>
+    </div>
+
+    <main style="position:relative; z-index:1; max-width:1180px; margin:96px auto 48px; padding:0 24px;">
+        <section style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:18px; margin-bottom:28px;">
+            <div class="sanat-karti" style="padding:24px;">
+                <div style="font-size:0.82rem; color:var(--murekkep-ikincil); text-transform:uppercase;">Kayıtlı Gezgin</div>
+                <div id="statOyuncu" style="font-size:2.4rem; font-weight:700; color:var(--bogaz); margin-top:4px;">0</div>
+            </div>
+            <div class="sanat-karti" style="padding:24px;">
+                <div style="font-size:0.82rem; color:var(--murekkep-ikincil); text-transform:uppercase;">Toplam Oynanan Sefer</div>
+                <div id="statOyun" style="font-size:2.4rem; font-weight:700; color:var(--altin); margin-top:4px;">0</div>
+            </div>
+        </section>
+
+        <section class="sanat-karti" style="padding:28px; margin-bottom:28px;">
+            <h2 style="font-size:1.8rem; color:var(--bogaz); margin-bottom:10px;">Şehir Bazlı Başarı İstatistikleri</h2>
+            <table class="siralama-tablo">
+                <thead>
+                    <tr>
+                        <th>Şehir</th>
+                        <th>Oynanma Sayısı</th>
+                        <th>Ortalama Yıldız</th>
+                        <th>En Yüksek Puan</th>
+                    </tr>
+                </thead>
+                <tbody id="adminStatGovde"></tbody>
+            </table>
+        </section>
+
+        <section class="sanat-karti" style="padding:28px;">
+            <h2 style="font-size:1.8rem; color:var(--bogaz); margin-bottom:6px;">Şehir Bilgileri ve Dede Notlarını Düzenle</h2>
+            <p style="font-size:0.9rem; color:var(--murekkep-ikincil); margin-bottom:20px;">
+                Burada yaptığın değişiklikler anında MySQL <code>sehirler</code> tablosuna kaydedilir ve sahnelere yansır.
+            </p>
+            <div id="sehirFormListesi" style="display:grid; gap:20px;"></div>
+        </section>
+    </main>
+
+    <script src="/js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', yukle);
+
+        async function yukle() {
+            try {
+                const istatistik = await api.get('/api/admin/istatistik');
+                document.getElementById('statOyuncu').textContent = istatistik.toplamOyuncu;
+                document.getElementById('statOyun').textContent = istatistik.toplamOyunSayisi;
+
+                const statGovde = document.getElementById('adminStatGovde');
+                statGovde.innerHTML = '';
+                istatistik.sehirBazli.forEach(s => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td style="font-weight:600;">${s.sehirAdi}</td>
+                        <td>${s.oynanmaSayisi}</td>
+                        <td style="color:var(--altin); font-weight:700;">★ ${s.ortalamaYildiz}</td>
+                        <td>${s.enYuksekPuan}</td>
+                    `;
+                    statGovde.appendChild(tr);
+                });
+
+                const sehirler = await api.get('/api/admin/sehirler');
+                const liste = document.getElementById('sehirFormListesi');
+                liste.innerHTML = '';
+
+                sehirler.forEach(sehir => {
+                    const div = document.createElement('div');
+                    div.style.padding = '20px';
+                    div.style.borderRadius = '16px';
+                    div.style.background = 'rgba(255,255,255,0.78)';
+                    div.style.border = '1px solid rgba(24,78,104,0.15)';
+                    div.innerHTML = `
+                        <div style="display:grid; grid-template-columns:1fr 1fr 140px; gap:12px; margin-bottom:12px;">
+                            <div class="form-grup" style="margin:0;">
+                                <label>Şehir Adı</label>
+                                <input class="form-girdi" id="ad_${sehir.id}" value="${sehir.ad}">
+                            </div>
+                            <div class="form-grup" style="margin:0;">
+                                <label>Mini Oyun Başlığı</label>
+                                <input class="form-girdi" id="oyun_${sehir.id}" value="${sehir.oyunAdi}">
+                            </div>
+                            <div class="form-grup" style="margin:0;">
+                                <label>Bilet Ücreti (₺)</label>
+                                <input type="number" class="form-girdi" id="ucret_${sehir.id}" value="${sehir.yolUcreti}">
+                            </div>
+                        </div>
+                        <div class="form-grup">
+                            <label>Şehir Kısa Bilgisi</label>
+                            <textarea class="form-girdi" rows="2" id="bilgi_${sehir.id}">${sehir.kisaBilgi}</textarea>
+                        </div>
+                        <div class="form-grup">
+                            <label>Dedenin Notu</label>
+                            <textarea class="form-girdi" rows="2" id="not_${sehir.id}">${sehir.dedeNotu}</textarea>
+                        </div>
+                        <button class="btn btn-birincil" onclick="sehirKaydet(${sehir.id})">Değişiklikleri Kaydet</button>
+                    `;
+                    liste.appendChild(div);
+                });
+            } catch (err) {
+                alert('Yönetici paneline erişim için admin hesabıyla giriş yapmalısınız.');
+                window.location.href = '/index.html';
+            }
+        }
+
+        async function sehirKaydet(id) {
+            try {
+                await api.put(`/api/admin/sehirler/${id}`, {
+                    ad: document.getElementById(`ad_${id}`).value,
+                    oyunAdi: document.getElementById(`oyun_${id}`).value,
+                    yolUcreti: parseInt(document.getElementById(`ucret_${id}`).value, 10) || 0,
+                    kisaBilgi: document.getElementById(`bilgi_${id}`).value,
+                    dedeNotu: document.getElementById(`not_${id}`).value
+                });
+                alert('Şehir bilgileri MySQL veritabanında güncellendi!');
+            } catch (err) {
+                alert('Hata: ' + err.message);
+            }
+        }
+    </script>
+</body>
+</html>

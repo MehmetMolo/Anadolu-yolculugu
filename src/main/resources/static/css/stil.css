@@ -1,0 +1,441 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    /* Red Dead Redemption 2 Chiaroscuro Sinema Paleti */
+    --obsidyen: #080706;
+    --maun-koyu: #140E0A;
+    --panel-koyu: rgba(16, 13, 10, 0.86);
+    --fildisi: #F4EFE4;
+    --fildisi-kart: rgba(247, 241, 229, 0.94);
+    --fildisi-koyu: #E6DCC8;
+    --murekkep: #1C1612;
+    --murekkep-ikincil: #5C5044;
+    --bogaz: #184A63;
+    --turkuaz: #266E8C;
+    --mercan: #8F261F;
+    --altin: #C89B42;
+    --altin-acik: #E2BE74;
+    --altin-parlak: #F6DFA4;
+    --fistik: #486E35;
+    --golge-derin: 0 28px 80px rgba(0, 0, 0, 0.68);
+    --cerceve-altin: 1px solid rgba(200, 155, 66, 0.48);
+    --cerceve-ince: 1px solid rgba(28, 22, 18, 0.14);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--murekkep);
+    background-color: var(--obsidyen);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .serif-baslik {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: 0.02em;
+}
+
+.el-yazisi {
+    font-family: 'Caveat', cursive;
+}
+
+.sanat-karti {
+    position: relative;
+    background: var(--fildisi-kart);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: var(--cerceve-altin);
+    border-radius: 16px;
+    box-shadow: var(--golge-derin);
+}
+
+.sanat-karti::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border-radius: 11px;
+    border: 1px solid rgba(200, 155, 66, 0.25);
+    pointer-events: none;
+}
+
+/* RDR2 Koyu Sinema Kart Stili (Giris Ekrani Icin) */
+.rdr-koyu-kart {
+    position: relative;
+    background: rgba(15, 12, 9, 0.84);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(200, 155, 66, 0.48);
+    border-radius: 14px;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.78);
+    color: var(--fildisi);
+}
+
+.rdr-koyu-kart::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border-radius: 9px;
+    border: 1px solid rgba(200, 155, 66, 0.18);
+    pointer-events: none;
+}
+
+/* Butonlar */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.92rem;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    border: none;
+    text-decoration: none;
+    user-select: none;
+}
+
+.btn-birincil {
+    background: linear-gradient(135deg, #7A201A 0%, #A32E26 100%);
+    color: #FAF5EB;
+    border: 1px solid rgba(226, 190, 116, 0.38);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.btn-birincil:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+    border-color: var(--altin-acik);
+}
+
+.btn-altin {
+    background: linear-gradient(135deg, #9E7324 0%, #CE9F42 100%);
+    color: #FFFDF8;
+    border: 1px solid rgba(255, 244, 210, 0.4);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.btn-altin:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+.btn-ikincil {
+    background: rgba(244, 239, 228, 0.90);
+    color: var(--murekkep);
+    border: 1px solid rgba(200, 155, 66, 0.45);
+}
+
+.btn-ikincil:hover {
+    background: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+.btn-cam {
+    background: rgba(12, 10, 8, 0.78);
+    backdrop-filter: blur(12px);
+    color: var(--fildisi);
+    border: 1px solid rgba(200, 155, 66, 0.38);
+    padding: 8px 15px;
+    font-size: 0.83rem;
+}
+
+.btn-cam:hover {
+    background: rgba(36, 26, 18, 0.92);
+    border-color: var(--altin-acik);
+}
+
+.btn-tam-ekran {
+    gap: 7px;
+    transition: all 0.22s ease;
+}
+
+.btn-tam-ekran svg {
+    width: 15px;
+    height: 15px;
+    stroke: var(--altin-acik);
+    flex-shrink: 0;
+}
+
+.btn-tam-ekran.aktif-tam-ekran {
+    background: rgba(158, 115, 36, 0.34);
+    border-color: var(--altin-parlak);
+    color: var(--altin-parlak);
+}
+
+.acilis-ust-kontroller {
+    position: fixed;
+    top: 22px;
+    right: 28px;
+    z-index: 25;
+    display: flex;
+    gap: 10px;
+}
+
+/* Formlar */
+.form-grup { margin-bottom: 15px; }
+
+.form-grup label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgba(244, 239, 228, 0.76);
+    margin-bottom: 6px;
+}
+
+.sanat-karti .form-grup label {
+    color: var(--murekkep-ikincil);
+}
+
+.form-girdi {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid rgba(200, 155, 66, 0.34);
+    background: rgba(255, 252, 245, 0.94);
+    color: var(--murekkep);
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.rdr-koyu-kart .form-girdi {
+    background: rgba(28, 22, 17, 0.88);
+    color: var(--fildisi);
+    border-color: rgba(200, 155, 66, 0.36);
+}
+
+.form-girdi:focus {
+    outline: none;
+    border-color: var(--altin-acik);
+    box-shadow: 0 0 0 3px rgba(200, 155, 66, 0.20);
+}
+
+/* RDR2 TAM EKRAN ANA BASLIK EKRANI */
+.sinematik-acilis-ekrani {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7vw;
+    gap: 48px;
+    background:
+        linear-gradient(90deg, rgba(6, 5, 4, 0.86) 0%, rgba(6, 5, 4, 0.42) 52%, rgba(6, 5, 4, 0.84) 100%),
+        url('/img/sahne_dede.jpg') center/cover no-repeat,
+        url('/img/harita_arkaplan.jpg') center/cover no-repeat;
+}
+
+#acilisParcacikCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.sinematik-sol-baslik {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+    color: var(--fildisi);
+}
+
+.vitrin-rozet {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 16px;
+    border-top: 1px solid rgba(226, 190, 116, 0.55);
+    border-bottom: 1px solid rgba(226, 190, 116, 0.55);
+    color: var(--altin-acik);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.96rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.sinematik-sol-baslik h1 {
+    font-size: clamp(3.4rem, 5.5vw, 5.1rem);
+    line-height: 0.98;
+    font-weight: 700;
+    color: #FAF5EB;
+    margin-bottom: 18px;
+    text-shadow: 0 10px 36px rgba(0, 0, 0, 0.85);
+}
+
+.sinematik-sol-baslik p {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.32rem;
+    line-height: 1.55;
+    color: rgba(244, 239, 228, 0.90);
+    text-shadow: 0 3px 16px rgba(0, 0, 0, 0.8);
+}
+
+.vitrin-ozellikler {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 26px;
+}
+
+.vitrin-etiket {
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
+    background: rgba(12, 10, 8, 0.76);
+    border: 1px solid rgba(200, 155, 66, 0.36);
+    color: var(--altin-parlak);
+}
+
+.giris-panel {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 430px;
+    max-height: calc(100vh - 36px);
+    overflow-y: auto;
+    padding: 32px 34px;
+}
+
+.sekme-cubugu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: rgba(8, 6, 5, 0.72);
+    border: 1px solid rgba(200, 155, 66, 0.25);
+    padding: 4px;
+    border-radius: 10px;
+    margin-bottom: 22px;
+}
+
+.sekme-btn {
+    padding: 10px;
+    border: none;
+    background: transparent;
+    border-radius: 7px;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: rgba(244, 239, 228, 0.65);
+    cursor: pointer;
+}
+
+.sekme-btn.aktif {
+    background: linear-gradient(135deg, #7A201A, #9E2B23);
+    color: #FFFDF8;
+}
+
+.bildirim {
+    padding: 11px 14px;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    margin-bottom: 16px;
+    display: none;
+}
+.bildirim.hata {
+    display: block;
+    background: rgba(143, 38, 31, 0.28);
+    color: #FFB4AB;
+    border: 1px solid rgba(200, 80, 70, 0.45);
+}
+.bildirim.basari {
+    display: block;
+    background: rgba(72, 110, 53, 0.30);
+    color: #D2F4BE;
+    border: 1px solid rgba(132, 188, 104, 0.48);
+}
+
+.sifremi-unuttum-satir {
+    margin-top: 14px;
+    text-align: center;
+}
+
+.sifremi-unuttum-baglanti {
+    color: var(--altin-acik);
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(226, 190, 116, 0.45);
+    padding-bottom: 2px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.sifremi-unuttum-baglanti:hover {
+    color: var(--altin-parlak);
+    border-bottom-color: var(--altin-parlak);
+}
+
+.sifre-modal-arkaplan {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(6, 5, 4, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.sifre-modal-arkaplan.acik {
+    display: flex;
+}
+
+.sifre-modal-kutu {
+    width: 100%;
+    max-width: 420px;
+    padding: 30px 30px 26px;
+}
+
+.sifre-modal-ust {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.sifre-modal-kapat {
+    background: transparent;
+    border: 1px solid rgba(200, 155, 66, 0.35);
+    color: var(--fildisi);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.sifre-modal-kapat:hover {
+    border-color: var(--altin-acik);
+    color: var(--altin-parlak);
+    background: rgba(200, 155, 66, 0.14);
+}
+
+@media (max-width: 960px) {
+    .sinematik-acilis-ekrani {
+        flex-direction: column;
+        justify-content: center;
+        overflow-y: auto;
+        padding: 32px 20px;
+    }
+}

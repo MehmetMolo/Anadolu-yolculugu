@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nesne Yönelimli Programlama Proje Raporu — Anadolu Yolculuğu</title>
+    <style>
+        :root {
+            --murekkep: #1A202C;
+            --ikincil: #4A5568;
+            --lacivert: #1A365D;
+            --vurgu: #2B6CB0;
+            --sinir: #CBD5E0;
+            --acik-zemin: #F7FAFC;
+            --kod-zemin: #F1F5F9;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 32px 16px 64px;
+            background: #E2E8F0;
+            color: var(--murekkep);
+            font-family: "Times New Roman", Times, Georgia, serif;
+            font-size: 12pt;
+            line-height: 1.62;
+        }
+        .ust-arac-cubugu {
+            max-width: 210mm;
+            margin: 0 auto 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 18px;
+            background: #1A365D;
+            color: #FFFFFF;
+            border-radius: 8px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 13px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+        }
+        .yazdir-btn {
+            background: #FFFFFF;
+            color: #1A365D;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .yazdir-btn:hover { background: #EBF8FF; }
+        .sayfa {
+            max-width: 210mm;
+            margin: 0 auto;
+            background: #FFFFFF;
+            padding: 22mm 22mm 24mm;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+        }
+        .kapak-baslik {
+            text-align: center;
+            border-bottom: 2px solid var(--lacivert);
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+        }
+        .kapak-baslik .kurum-satir {
+            font-size: 13.5pt;
+            font-weight: bold;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            margin: 4px 0;
+            color: var(--lacivert);
+        }
+        .kapak-baslik h1 {
+            font-size: 17pt;
+            margin: 18px 0 6px;
+            color: #0F172A;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .kapak-baslik .alt-ad {
+            font-size: 13pt;
+            font-style: italic;
+            color: var(--ikincil);
+            margin: 0;
+        }
+        .kimlik-tablosu {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0 28px;
+            font-size: 11.5pt;
+        }
+        .kimlik-tablosu th, .kimlik-tablosu td {
+            border: 1px solid #94A3B8;
+            padding: 8px 12px;
+            text-align: left;
+            vertical-align: middle;
+        }
+        .kimlik-tablosu th {
+            width: 36%;
+            background: #F1F5F9;
+            color: var(--lacivert);
+            font-weight: bold;
+        }
+        .bos-alan {
+            color: #64748B;
+            letter-spacing: 1px;
+        }
+        h2 {
+            font-size: 14pt;
+            color: var(--lacivert);
+            border-bottom: 1.5px solid var(--sinir);
+            padding-bottom: 4px;
+            margin-top: 28px;
+            margin-bottom: 12px;
+            page-break-after: avoid;
+        }
+        h3 {
+            font-size: 12.2pt;
+            color: #1E3A8A;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            page-break-after: avoid;
+        }
+        p {
+            margin: 0 0 11px;
+            text-align: justify;
+        }
+        ul, ol {
+            margin: 6px 0 14px 22px;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 6px;
+            text-align: justify;
+        }
+        table.veri-tablosu {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0 20px;
+            font-size: 10.5pt;
+            page-break-inside: avoid;
+        }
+        table.veri-tablosu th, table.veri-tablosu td {
+            border: 1px solid var(--sinir);
+            padding: 7px 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+        table.veri-tablosu th {
+            background: #EDF2F7;
+            color: var(--lacivert);
+            font-weight: bold;
+        }
+        table.veri-tablosu tr:nth-child(even) td {
+            background: #FAFCFF;
+        }
+        pre {
+            background: var(--kod-zemin);
+            border: 1px solid var(--sinir);
+            border-left: 4px solid var(--vurgu);
+            border-radius: 4px;
+            padding: 11px 14px;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 9.6pt;
+            line-height: 1.45;
+            overflow-x: auto;
+            margin: 10px 0 16px;
+            page-break-inside: avoid;
+        }
+        code {
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 10pt;
+            background: #EDF2F7;
+            padding: 1px 4px;
+            border-radius: 3px;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+        }
+        .sema-kutu {
+            border: 1px solid var(--sinir);
+            background: #FCFDFE;
+            border-radius: 6px;
+            padding: 14px;
+            margin: 14px 0 20px;
+            text-align: center;
+            page-break-inside: avoid;
+        }
+        .sema-aciklama {
+            font-size: 10pt;
+            font-style: italic;
+            color: var(--ikincil);
+            margin-top: 8px;
+            text-align: center;
+        }
+        .kaynakca-listesi li {
+            margin-bottom: 8px;
+            text-align: left;
+        }
+        @media print {
+            body {
+                background: #FFFFFF;
+                padding: 0;
+            }
+            .ust-arac-cubugu {
+                display: none !important;
+            }
+            .sayfa {
+                max-width: 100%;
+                box-shadow: none;
+                padding: 14mm 16mm;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="ust-arac-cubugu">
+    <span><strong>Anadolu Yolculuğu</strong> — Nesne Yönelimli Programlama Akademik Proje Raporu (Üstteki boş alanları tıklayıp doğrudan düzenleyebilir veya yazdırabilirsiniz)</span>
+    <button type="button" class="yazdir-btn" onclick="window.print()">Yazdır / PDF Olarak Kaydet</button>
+</div>
+
+<main class="sayfa">
+
+    <header class="kapak-baslik" contenteditable="true" spellcheck="false">
+        <div class="kurum-satir">T.C. ................................................................ ÜNİVERSİTESİ</div>
+        <div class="kurum-satir">................................................................ FAKÜLTESİ</div>
+        <div class="kurum-satir">................................................................ BÖLÜMÜ</div>
+        <h1>NESNE YÖNELİMLİ PROGRAMLAMA DERSİ PROJE RAPORU</h1>
+        <p class="alt-ad">Anadolu Yolculuğu — 1968 Seyahatnamesi (Katmanlı ve Polimorfik Web Oyun Mimarisi)</p>
+    </header>
+
+    <table class="kimlik-tablosu" contenteditable="true" spellcheck="false">
+        <tr>
+            <th>Proje Adı</th>
+            <td>Anadolu Yolculuğu — 1968 Seyahatnamesi</td>
+        </tr>
+        <tr>
+            <th>Dersin Adı ve Kodu</th>
+            <td>Nesne Yönelimli Programlama — <span class="bos-alan">................................................</span></td>
+        </tr>
+        <tr>
+            <th>Öğrencinin Adı ve Soyadı</th>
+            <td><span class="bos-alan">....................................................................................</span></td>
+        </tr>
+        <tr>
+            <th>Öğrenci Numarası</th>
+            <td><span class="bos-alan">....................................................................................</span></td>
+        </tr>
+        <tr>
+            <th>Bölüm / Sınıf</th>
+            <td><span class="bos-alan">....................................................................................</span></td>
+        </tr>
+        <tr>
+            <th>Dersin Öğretim Üyesi / Elemanı</th>
+            <td><span class="bos-alan">....................................................................................</span></td>
+        </tr>
+        <tr>
+            <th>Teslim Tarihi</th>
+            <td><span class="bos-alan">.... / .... / 2026</span></td>
+        </tr>
+    </table>
+
+    <h2>1. Proje Özeti, Konu Seçimi ve Amaca Uygunluk</h2>
+    <p>
+        <strong>Anadolu Yolculuğu</strong>, oyuncunun 1968 baharında Seyyah Kemal Dede'nin tavan arasındaki ceviz sandıktan çıkan bordo pasaportunu devralarak Türkiye haritası üzerinde <em>Anadolu Ekspresi</em> ile şehirden şehre seyahat ettiği, kültürel miras temalı etkileşimli bir web oyun uygulamasıdır. Oyuncu; İstanbul, İznik, Kapadokya (Nevşehir), Gaziantep ve Erzurum duraklarında her yörenin kendi ustasıyla tanışmakta ve o şehrin kültürel dokusunu yansıtan özgün mini oyunları tamamlayarak pasaportuna mühür vurmaktadır.
+    </p>
+    <p>
+        Nesne Yönelimli Programlama (OOP) dersinin temel amacı; karmaşık yazılım problemlerini modüler, yeniden kullanılabilir, bakımı kolay ve genişletilebilir nesne modelleriyle çözebilmektir. Çok sayıda farklı kurallı mini oyun barındıran bir seyahat oyunu, OOP kavramlarını zorlama olmadan uygulamak için ideal bir problem alanı sunmaktadır. Her şehir durağı ortak bir oyun yaşam döngüsünü (süre, can, puan doğrulama ve taban harçlık hesabı) paylaşırken; yıldız kazanma ölçütleri, özel ustalık bonusları ve usta değerlendirme yorumları şehirden şehre farklılaşmaktadır. Bu sayede yordamsal <code>if-else</code> veya <code>switch-case</code> blokları yerine <strong>Arayüz (Interface)</strong>, <strong>Soyut Sınıf (Abstract Class)</strong>, <strong>Kalıtım (Inheritance)</strong>, <strong>Çok Biçimlilik (Polymorphism)</strong>, <strong>Kapsülleme (Encapsulation)</strong> ve <strong>Açık/Kapalı Prensibi (Open/Closed Principle)</strong> doğrudan üretim kodunda hayata geçirilmiştir.
+    </p>
+
+    <h2>2. Proje Hazırlama, Planlama ve Uygulama Süreci</h2>
+    <p>
+        Proje; gereksinim analizi, veri modelleme, çekirdek OOP oyun motoru geliştirme, servis ve güvenlik katmanı, istemci arayüz bütünleştirmesi ile test/raporlama olmak üzere altı aşamalı bir iş planı doğrultusunda yürütülmüştür.
+    </p>
+    <table class="veri-tablosu">
+        <thead>
+            <tr>
+                <th style="width:8%;">Aşama</th>
+                <th style="width:26%;">İş Paketi Başlığı</th>
+                <th style="width:44%;">Planlanan ve Gerçekleştirilen Faaliyetler</th>
+                <th style="width:22%;">Çıktılar</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>1</strong></td>
+                <td>Gereksinim Analizi ve Konsept Tasarımı</td>
+                <td>Oyun kurgusunun, şehir rotalarının, bilet/harçlık ekonomisinin ve kullanıcı rollerinin (<code>OYUNCU</code>, <code>ADMIN</code>) belirlenmesi.</td>
+                <td>Gereksinim listesi ve akış planı</td>
+            </tr>
+            <tr>
+                <td><strong>2</strong></td>
+                <td>Veritabanı ve Varlık (Entity) Modelleme</td>
+                <td>İlişkisel MySQL şemasının (<code>kullanicilar</code>, <code>sehirler</code>, <code>hatiralar</code>, <code>skorlar</code>) ve JPA varlık sınıflarının tasarlanması.</td>
+                <td><code>veritabani_semasi.sql</code>, <code>model</code> paketi</td>
+            </tr>
+            <tr>
+                <td><strong>3</strong></td>
+                <td>OOP Çekirdek Oyun Motorunun Geliştirilmesi</td>
+                <td><code>Puanlanabilir</code> arayüzü, <code>MiniOyun</code> soyut sınıfı, polimorfik şehir alt sınıfları ve <code>OyunKayitDefteri</code> bileşeninin kodlanması.</td>
+                <td><code>com.anadolu.yolculuk.oyun</code> paketi</td>
+            </tr>
+            <tr>
+                <td><strong>4</strong></td>
+                <td>Servis, Güvenlik ve REST API Katmanı</td>
+                <td><code>OyunMotoruService</code>, <code>BCrypt</code> şifreleme, şifre sıfırlama, <code>record</code> tabanlı DTO'lar ve <code>OyunApiController</code> uç noktalarının yazılması.</td>
+                <td><code>service</code>, <code>dto</code>, <code>controller</code> paketleri</td>
+            </tr>
+            <tr>
+                <td><strong>5</strong></td>
+                <td>İstemci Oyun Motoru ve Sinematik Arayüz</td>
+                <td>Çok açılı sinematik giriş sahnesi, harita/tren geçişleri, <code>TemelMiniOyun</code> tabanlı 2D/3D şehir oyunları, mağaza ve ses motorunun geliştirilmesi.</td>
+                <td><code>resources/static</code> katmanı</td>
+            </tr>
+            <tr>
+                <td><strong>6</strong></td>
+                <td>Test, Doğrulama ve Akademik Raporlama</td>
+                <td>Sunucu doğrulama testleri, uçtan uca oynanış kontrolleri, yönetici paneli denetimi ve akademik raporun hazırlanması.</td>
+                <td>Test tablosu ve proje raporu</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>3. Nesne Yönelimli Programlama (OOP) Temel Kavramları ve Projedeki Uygulamaları</h2>
+
+    <h3>3.1. Soyutlama (Abstraction): Arayüz ve Soyut Sınıf Ayrımı</h3>
+    <p>
+        Soyutlama ilkesi doğrultusunda, sistemde bir şehir oyununun puanlanabilmesi için gereken davranış sözleşmesi <code>Puanlanabilir</code> arayüzünde tanımlanmış; tüm oyunların paylaştığı ortak durum değişkenleri (<code>sehirKodu</code>, <code>tabanOdul</code>) ve ortak doğrulama mantığı ise <code>MiniOyun</code> soyut temel sınıfında toplanmıştır:
+    </p>
+<pre><code>public interface Puanlanabilir {
+    String getSehirKodu();
+    int yildizHesapla(OyunSonucu sonuc);
+    int odulHesapla(int yildiz, OyunSonucu sonuc);
+    String sonucYorumuUret(int yildiz);
+}</code></pre>
+
+    <h3>3.2. Kalıtım (Inheritance) ve Şablon Metot Deseni (Template Method Pattern)</h3>
+    <p>
+        <code>IstanbulVapurOyunu</code>, <code>IznikCiniOyunu</code>, <code>KapadokyaBalonOyunu</code> ve <code>GaziantepBaklavaOyunu</code> sınıfları <code>MiniOyun</code> soyut sınıfından kalıtım alır (<code>extends MiniOyun</code>). Üst sınıftaki <code>odulHesapla</code> metodu <em>Template Method</em> tasarım desenini uygular: oyuncu başarısız olduğunda yolda kalmaması için <code>15 ₺</code> teselli harçlığı verir; başarılı olduğunda ise <code>(yildiz * tabanOdul) + ozelBonusHesapla(sonuc)</code> şablonunu çalıştırarak bonus hesabını alt sınıfların ezdiği <code>protected</code> kanca metoduna devreder. İstemci tarafında da aynı kalıtım disiplini korunmuş; <code>TemelMiniOyun</code> sınıfı oyun döngüsünü, Retina ölçeklendirmesini, kamera sarsıntısını ve HUD güncellemelerini tüm alt oyunlara kalıtımla aktarmıştır.
+    </p>
+
+    <h3>3.3. Çok Biçimlilik (Polymorphism) ve Dinamik Bağlama (<code>@Override</code>)</h3>
+    <p>
+        <code>OyunMotoruService.oyunSonucuIsle(...)</code> metodu, hangi şehrin oynandığını bilmeksizin yalnızca üst sınıf referansı (<code>MiniOyun</code>) üzerinden çalışır. Çalışma zamanında JVM dinamik metot bağlama (<em>dynamic dispatch</em>) mekanizmasıyla ilgili şehrin ezilmiş (<code>@Override</code>) metotlarını yürütür:
+    </p>
+    <table class="veri-tablosu">
+        <thead>
+            <tr>
+                <th>Polimorfik Alt Sınıf</th>
+                <th>Taban Ödül</th>
+                <th>3 Yıldız Kazanma Ölçütü (<code>yildizHesapla</code>)</th>
+                <th>Özel Bonus Formülü (<code>ozelBonusHesapla</code>)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>IstanbulVapurOyunu</code></td>
+                <td>45 ₺</td>
+                <td><code>kalanCan &gt;= 3</code> ve <code>toplananAltin &gt;= 6</code></td>
+                <td><code>kalanCan * 10 + toplananAltin * 4</code></td>
+            </tr>
+            <tr>
+                <td><code>IznikCiniOyunu</code></td>
+                <td>55 ₺</td>
+                <td><code>dogruTur &gt;= 2</code>, <code>kalanCan &gt;= 3</code> ve <code>puan &gt;= 420</code></td>
+                <td><code>min(55, toplananAltin * 6 + max(0, kalanCan * 10 - hataSayisi * 5))</code></td>
+            </tr>
+            <tr>
+                <td><code>KapadokyaBalonOyunu</code></td>
+                <td>55 ₺</td>
+                <td><code>kalanCan &gt;= 3</code> ve <code>toplananAltin &gt;= 10</code></td>
+                <td><code>toplananAltin * 5</code></td>
+            </tr>
+            <tr>
+                <td><code>GaziantepBaklavaOyunu</code></td>
+                <td>65 ₺</td>
+                <td><code>dogruTur &gt;= 5</code> ve <code>hataSayisi == 0</code></td>
+                <td><code>max(0, dogruTur * 12 - hataSayisi * 5)</code></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>3.4. Kapsülleme (Encapsulation) ve Değişmez Veri Taşıma Nesneleri (<code>record</code> DTO)</h3>
+    <p>
+        Varlık sınıflarındaki (<code>Kullanici</code>, <code>Sehir</code>, <code>Hatira</code>, <code>Skor</code>) tüm alanlar <code>private</code> olarak tanımlanmıştır. Örneğin <code>Kullanici</code> sınıfında oyuncu bakiyesinin eksiye düşmesini önlemek amacıyla doğrudan alan erişimi kapatılmış; doğrulama içeren <code>paraEkle(int miktar)</code> ve <code>paraHarca(int miktar)</code> davranış metotları tanımlanmıştır. Ayrıca <code>sifreHash</code> ve <code>securityAnswer</code> gibi hassas verilerin dış katmana sızmasını engellemek için JPA varlıkları API üzerinden doğrudan döndürülmemiş; <code>ApiModelleri</code> altında 13 adet değişmez (<em>immutable</em>) Java 17 <code>record</code> sınıfı kullanılmıştır.
+    </p>
+
+    <h3>3.5. SOLID İlkeleri ve <code>OyunKayitDefteri</code> (Open/Closed &amp; Dependency Inversion)</h3>
+    <p>
+        <code>OyunKayitDefteri</code> bileşeni, Spring IoC konteynerinin kurucu bağımlılık enjeksiyonu (<em>Constructor Injection</em>) aracılığıyla sistemdeki tüm <code>MiniOyun</code> alt sınıflarını <code>List&lt;MiniOyun&gt;</code> olarak teslim alır ve <code>Map&lt;String, MiniOyun&gt;</code> yapısına kaydeder. Bu tasarım sayesinde sisteme yeni bir şehir eklendiğinde <code>OyunMotoruService</code> sınıfında tek satır değişiklik yapılmadan yeni oyun devreye girer (<strong>Açık/Kapalı Prensibi — Open/Closed Principle</strong>).
+    </p>
+
+    <h2>4. Sistem Mimarisi, Bilgilerin Bütünleştirilmesi ve Veri Modeli</h2>
+    <p>
+        Uygulama; İstemci Sunum Katmanı, REST Controller Katmanı, İş Mantığı ve OOP Oyun Motoru Katmanı, Spring Data JPA Veri Erişim Katmanı ve İlişkisel MySQL Veritabanı olmak üzere beş katmanlı bir mimariyle bütünleştirilmiştir.
+    </p>
+
+    <div class="sema-kutu">
+        <svg viewBox="0 0 820 395" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UML Sınıf Diyagramı">
+            <defs>
+                <marker id="okBos" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+                    <polygon points="0,1 9,5 0,9" fill="#FFFFFF" stroke="#1A365D" stroke-width="1.4"/>
+                </marker>
+                <marker id="okDolu" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+                    <polygon points="0,1 8,4.5 0,8" fill="#2B6CB0"/>
+                </marker>
+            </defs>
+            <!-- Puanlanabilir Interface -->
+            <rect x="285" y="10" width="250" height="76" rx="5" fill="#EBF8FF" stroke="#2B6CB0" stroke-width="1.6"/>
+            <text x="410" y="28" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#2B6CB0">&lt;&lt;interface&gt;&gt;</text>
+            <text x="410" y="43" text-anchor="middle" font-family="Consolas, monospace" font-weight="bold" font-size="12.5" fill="#1A365D">Puanlanabilir</text>
+            <line x1="285" y1="50" x2="535" y2="50" stroke="#2B6CB0" stroke-width="1"/>
+            <text x="295" y="64" font-family="Consolas, monospace" font-size="10" fill="#1A202C">+ yildizHesapla(OyunSonucu): int</text>
+            <text x="295" y="78" font-family="Consolas, monospace" font-size="10" fill="#1A202C">+ odulHesapla(int, OyunSonucu): int</text>
+
+            <!-- MiniOyun Abstract Class -->
+            <rect x="275" y="122" width="270" height="92" rx="5" fill="#F8FAFC" stroke="#1A365D" stroke-width="1.7"/>
+            <text x="410" y="139" text-anchor="middle" font-family="Consolas, monospace" font-style="italic" font-size="10.5" fill="#4A5568">&lt;&lt;abstract&gt;&gt;</text>
+            <text x="410" y="154" text-anchor="middle" font-family="Consolas, monospace" font-weight="bold" font-style="italic" font-size="12.5" fill="#1A365D">MiniOyun</text>
+            <line x1="275" y1="161" x2="545" y2="161" stroke="#CBD5E0" stroke-width="1"/>
+            <text x="285" y="176" font-family="Consolas, monospace" font-size="10" fill="#1A202C"># sehirKodu: String | # tabanOdul: int</text>
+            <text x="285" y="191" font-family="Consolas, monospace" font-size="10" fill="#1A202C">+ sonucGecerliMi(OyunSonucu): boolean</text>
+            <text x="285" y="205" font-family="Consolas, monospace" font-size="10" fill="#1A202C"># ozelBonusHesapla(OyunSonucu): int</text>
+
+            <!-- Implements ok -->
+            <line x1="410" y1="122" x2="410" y2="88" stroke="#1A365D" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#okBos)"/>
+
+            <!-- 4 Alt Sinif -->
+            <rect x="14" y="268" width="184" height="62" rx="5" fill="#FFFFFF" stroke="#1A365D" stroke-width="1.4"/>
+            <text x="106" y="288" text-anchor="middle" font-family="Consolas, monospace" font-weight="bold" font-size="11" fill="#1A365D">IstanbulVapurOyunu</text>
+            <line x1="14" y1="295" x2="198" y2="295" stroke="#CBD5E0"/>
+            <text x="22" y="311" font-family="Consolas, monospace" font-size="9.5" fill="#334155">@Override yildizHesapla()</text>
+            <text x="22" y="324" font-family="Consolas, monospace" font-size="9.5" fill="#334155">@Override ozelBonusHesapla()</text>
+
+            <rect x="214" y="268" width="184" height="62" rx="5" fill="#FFFFFF" stroke="#1A365D" stroke-width="1.4"/>
+            <text x="306" y="288" text-anchor="middle" font-family="Consolas, monospace" font-weight="bold" font-size="11" fill="#1A365D">IznikCiniOyunu</text>
+            <line x1="214" y1="295" x2="398" y2="295" stroke="#CBD5E0"/>
+            <text x="222" y="311" font-family="Consolas, monospace" font-size="9.5" fill="#334155">@Override yildizHesapla()</text>
+            <text x="222" y="324" font-family="Consolas, monospace" font-size="9.5" fill="#334155">@Override ozelBonusHesapla()</text>
+
+            <rect x="414" y="268" width="190" height="62" rx="5" fill="#FFFFFF" stroke="#1A365D" stroke-width="1.4"/>
+            <text x="509" y="288" text-anchor="middle" font-family="Consolas, monospace" font-weight="bold" font-size="11" fill="#1A365D">KapadokyaBalonOyunu</text>
+            <line x1="414" y1="295" x2="604" y2="295" stroke="#CBD5E0"/>
+            <text x="422" y="311" font-family="Consolas, monospace" font-size="9.5" fill="#334155">@Override yildizHesapla()</text>
+            <text x="422" y="324" font-family="Consolas, monospace" font-size="9.5" fill="#334155">@Override ozelBonusHesapla()</text>
+
+            <rect x="618" y="268" width="190" height="62" rx="5" fill="#FFFFFF" stroke="#1A365D" stroke-width="1.4"/>
+            <text x="713" y="288" text-anchor="middle" font-family="Consolas, monospace" font-weight="bold" font-size="11" fill="#1A365D">GaziantepBaklavaOyunu</text>
+            <line x1="618" y1="295" x2="808" y2="295" stroke="#CBD5E0"/>
+            <text x="626" y="311" font-family="Consolas, monospace" font-size="9.5" fill="#334155">@Override yildizHesapla()</text>
+            <text x="626" y="324" font-family="Consolas, monospace" font-size="9.5" fill="#334155">@Override ozelBonusHesapla()</text>
+
+            <!-- Kalitim Cizgileri -->
+            <line x1="106" y1="268" x2="106" y2="242" stroke="#1A365D" stroke-width="1.4"/>
+            <line x1="306" y1="268" x2="306" y2="242" stroke="#1A365D" stroke-width="1.4"/>
+            <line x1="509" y1="268" x2="509" y2="242" stroke="#1A365D" stroke-width="1.4"/>
+            <line x1="713" y1="268" x2="713" y2="242" stroke="#1A365D" stroke-width="1.4"/>
+            <line x1="106" y1="242" x2="713" y2="242" stroke="#1A365D" stroke-width="1.4"/>
+            <line x1="410" y1="242" x2="410" y2="216" stroke="#1A365D" stroke-width="1.5" marker-end="url(#okBos)"/>
+
+            <!-- OyunKayitDefteri & OyunMotoruService -->
+            <rect x="18" y="132" width="212" height="72" rx="5" fill="#FFFBEB" stroke="#B7791F" stroke-width="1.5"/>
+            <text x="124" y="152" text-anchor="middle" font-family="Consolas, monospace" font-weight="bold" font-size="11.5" fill="#744210">OyunKayitDefteri</text>
+            <line x1="18" y1="159" x2="230" y2="159" stroke="#F6E05E"/>
+            <text x="26" y="176" font-family="Consolas, monospace" font-size="9.8" fill="#1A202C">- oyunHaritasi: Map</text>
+            <text x="26" y="191" font-family="Consolas, monospace" font-size="9.8" fill="#1A202C">+ oyunBul(kod): MiniOyun</text>
+            <line x1="230" y1="168" x2="273" y2="168" stroke="#2B6CB0" stroke-width="1.5" marker-end="url(#okDolu)"/>
+
+            <rect x="590" y="132" width="216" height="72" rx="5" fill="#F0FFF4" stroke="#2F855A" stroke-width="1.5"/>
+            <text x="698" y="152" text-anchor="middle" font-family="Consolas, monospace" font-weight="bold" font-size="11.5" fill="#22543D">OyunMotoruService</text>
+            <line x1="590" y1="159" x2="806" y2="159" stroke="#9AE6B4"/>
+            <text x="598" y="176" font-family="Consolas, monospace" font-size="9.8" fill="#1A202C">+ yolculukYap(): KullaniciOzeti</text>
+            <text x="598" y="191" font-family="Consolas, monospace" font-size="9.8" fill="#1A202C">+ oyunSonucuIsle(): OdulCevabi</text>
+            <line x1="590" y1="168" x2="547" y2="168" stroke="#2B6CB0" stroke-width="1.5" marker-end="url(#okDolu)"/>
+
+            <!-- Alt Katman Varliklar Ozeti -->
+            <rect x="110" y="348" width="600" height="36" rx="5" fill="#EDF2F7" stroke="#64748B" stroke-width="1.2"/>
+            <text x="410" y="370" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#1E293B">JPA Varlık Katmanı (@Entity): Kullanici (1:N) Skor (N:1) Sehir (1:1) Hatira + Rol (enum)</text>
+        </svg>
+        <div class="sema-aciklama">Şekil 1: Anadolu Yolculuğu Çekirdek OOP Sınıf Hiyerarşisi ve Katman İlişkileri (UML)</div>
+    </div>
+
+    <h3>4.1. İlişkisel Veritabanı Modeli (MySQL)</h3>
+    <ul>
+        <li><strong><code>kullanicilar</code> Tablosu:</strong> Oyuncunun kimlik bilgilerini, BCrypt parola özetini, güvenlik cevabını, bakiyesini (varsayılan <code>120 ₺</code>) ve rolünü (<code>OYUNCU</code> / <code>ADMIN</code>) tutar.</li>
+        <li><strong><code>sehirler</code> Tablosu:</strong> Harita koordinatlarını (<code>harita_x</code>, <code>harita_y</code>), sıra numarasını, bilet ücretini, oyun türünü ve Dede'nin hatıra notlarını saklar.</li>
+        <li><strong><code>hatiralar</code> Tablosu:</strong> Her şehrin mühürlendiğinde ceviz vitrine eklenen yadigârını <code>sehirler</code> tablosuyla bire-bir (<code>@OneToOne</code>, <code>UNIQUE sehir_id</code>) ilişkiyle bağlar.</li>
+        <li><strong><code>skorlar</code> Tablosu:</strong> Oyuncuların şehirlerde elde ettiği puan, yıldız, süre ve kalan can kayıtlarını <code>kullanicilar</code> ve <code>sehirler</code> tablolarıyla çoka-bir (<code>@ManyToOne</code>) ilişkiyle saklar.</li>
+    </ul>
+
+    <h2>5. Doğruluk, Güvenlik ve Kullanılabilirlik Analizi</h2>
+    <p>
+        Sistemde veri doğruluğu ve güvenliği için parolalar <code>BCryptPasswordEncoder</code> ile özetlenmekte, istemciden gelen oyun sonuçları <code>MiniOyun.sonucGecerliMi</code> metoduyla sunucu tarafında doğrulanmakta ve tüm finansal bakiye/skor güncellemeleri <code>@Transactional</code> bütünlüğü altında yürütülmektedir. Ayrıca başarısız oyunlarda verilen <code>15 ₺</code> teselli harçlığı ve mühürlü şehirlerin ücretsiz tekrar oynanabilmesi sayesinde oyuncunun ekonomik olarak oyunda kilitlenmesi (<em>soft-lock</em>) önlenmiştir.
+    </p>
+
+    <table class="veri-tablosu">
+        <thead>
+            <tr>
+                <th style="width:10%;">Kod</th>
+                <th style="width:28%;">Test Senaryosu</th>
+                <th style="width:30%;">Girdi / Koşul</th>
+                <th style="width:32%;">Doğrulanan Sistem Çıktısı</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>T-01</strong></td>
+                <td>Yeni Gezgin Kaydı</td>
+                <td>Geçerli kullanıcı adı, şifre, memleket, gizli cevap</td>
+                <td>BCrypt özetleme, 120 ₺ başlangıç harçlığı ve oturum açılışı başarılı.</td>
+            </tr>
+            <tr>
+                <td><strong>T-02</strong></td>
+                <td>Şifre Sıfırlama</td>
+                <td>Doğru güvenlik cevabı (Türkçe harf duyarsız)</td>
+                <td>Parola güvenli biçimde güncellenir ve giriş doğrulanır.</td>
+            </tr>
+            <tr>
+                <td><strong>T-03</strong></td>
+                <td>Sıralı Şehir Kilidi</td>
+                <td>Önceki şehir mühürlenmeden sonraki durağa erişim</td>
+                <td>Yolculuk engellenir (<code>HTTP 403 FORBIDDEN</code>).</td>
+            </tr>
+            <tr>
+                <td><strong>T-04</strong></td>
+                <td>Polimorfik Ödül ve Memleket Bonusu</td>
+                <td>Memleketi oynanan şehirle eşleşen başarılı oyun</td>
+                <td>Şehir alt sınıfının ödülüne ek <code>+30 ₺</code> memleket bonusu eklenir.</td>
+            </tr>
+            <tr>
+                <td><strong>T-05</strong></td>
+                <td>Sunucu Taraflı Anti-Hile</td>
+                <td>Süre veya kalan can sınırları dışında yapay veri</td>
+                <td><code>sonucGecerliMi</code> reddeder (<code>HTTP 400 BAD_REQUEST</code>).</td>
+            </tr>
+            <tr>
+                <td><strong>T-06</strong></td>
+                <td>Yönetici Yetki Denetimi</td>
+                <td>Standart oyuncu hesabıyla <code>/api/admin/*</code> isteği</td>
+                <td><code>adminKontrol</code> erişimi reddeder (<code>HTTP 403 FORBIDDEN</code>).</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>6. Özgün Tasarım Kararları ve Bireysel Kazanımlar</h2>
+    <ul>
+        <li><strong>Arayüz ve Soyut Sınıf Birlikteliği:</strong> Yalnızca <code>interface</code> kullanılsaydı ortak doğrulama ve şablon ödül kodu her şehirde tekrarlanacaktı. <code>Puanlanabilir</code> + <code>MiniOyun</code> katmanlamasıyla hem sözleşme soyutlaması hem de kod yeniden kullanımı birlikte kazanılmıştır.</li>
+        <li><strong>Koşul Bloklarından Polimorfizme Geçiş:</strong> Şehir sayısı arttıkça büyüyecek <code>switch-case</code> yapıları yerine <code>OyunKayitDefteri</code> tasarlanarak <em>Open/Closed Principle</em> gerçek bir senaryoda uygulanmıştır.</li>
+        <li><strong>Türkçe Yerelleştirme Doğruluğu:</strong> Java'da büyük/küçük harf dönüşümlerinde oluşan <code>İ/i</code> ve <code>I/ı</code> hatalarını önlemek için teknik kod eşleştirmelerinde <code>Locale.ROOT</code>, Türkçe metin doğrulamalarında <code>Locale.forLanguageTag("tr")</code> kullanılmıştır.</li>
+    </ul>
+
+    <h2>7. Yararlanılan Kaynaklar (Kaynakça)</h2>
+    <ol class="kaynakca-listesi">
+        <li>Bloch, J. (2018). <em>Effective Java</em> (3rd ed.). Addison-Wesley Professional.</li>
+        <li>Gamma, E., Helm, R., Johnson, R., &amp; Vlissides, J. (1994). <em>Design Patterns: Elements of Reusable Object-Oriented Software</em>. Addison-Wesley.</li>
+        <li>Martin, R. C. (2017). <em>Clean Architecture: A Craftsman's Guide to Software Structure and Design</em>. Prentice Hall.</li>
+        <li>Mozilla Developer Network (MDN). (2026). <em>HTML5 Canvas API &amp; Web Audio API Technical Documentation</em>. https://developer.mozilla.org/</li>
+        <li>MySQL Documentation Team. (2026). <em>MySQL 8.4 Reference Manual</em>. Oracle Corporation. https://dev.mysql.com/doc/</li>
+        <li>Oracle Corporation. (2026). <em>Java Platform, Standard Edition (Java SE 17) API Specification</em>. https://docs.oracle.com/en/java/javase/17/</li>
+        <li>Three.js Contributors. (2026). <em>Three.js WebGL 3D Library Documentation</em>. https://threejs.org/docs/</li>
+        <li>VMware / Broadcom. (2026). <em>Spring Boot 3.4 &amp; Spring Data JPA Reference Documentation</em>. https://docs.spring.io/spring-boot/index.html</li>
+    </ol>
+
+</main>
+</body>
+</html>
