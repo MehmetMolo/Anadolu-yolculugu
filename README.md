@@ -6,21 +6,31 @@ Oyuncu, Seyyah Kemal Dede'nin 1968 yılından kalan bordo pasaportunu devralarak
 
 ---
 
-## Kurulum ve Çalıştırma
+## Kurulum ve Çalıştırma (Sıfır Ayar — Tek Tıkla)
 
-1. Bilgisayarınızda **Java 17+** ve **MySQL 8.x** servisinin çalışır durumda olduğundan emin olun (`anadolu_yolculugu` veritabanı, tablolar ve başlangıç verileri uygulama açılışında otomatik oluşturulur).
-   - `.env.example` dosyasını **`.env`** adıyla kopyalayın ve `DB_PASSWORD` (MySQL şifreniz) ile `ADMIN_PASSWORD` değerlerini yazın:
-     ```powershell
-     copy .env.example .env
-     ```
-2. Proje kök dizinindeki **`baslat.bat`** dosyasına çift tıklayın veya terminal üzerinden aşağıdaki komutu çalıştırın:
-   ```powershell
-   .\mvnw.cmd spring-boot:run
-   ```
-3. Sunucu başladıktan sonra tarayıcınızdan aşağıdaki adreslere erişebilirsiniz:
+Oyunu çalıştırmak için **`.env` dosyası oluşturmak, MySQL kurmak veya Gemini API anahtarı girmek zorunlu değildir.** Tüm karakter dublajları, görseller ve yerleşik SQL veritabanı desteği projeyle birlikte hazır gelir.
+
+### Seçenek A — Bilgisayarda Tek Tıkla Çalıştırma (Önerilen)
+
+1. Bilgisayarınızda **Java 17+** kurulu olması yeterlidir.
+2. Proje klasöründeki **`baslat.bat`** dosyasına çift tıklayın (veya terminalden `.\mvnw.cmd spring-boot:run` çalıştırın).
+3. Sunucu ayağa kalktığında varsayılan tarayıcınız otomatik olarak açılır:
    - **Giriş ve Kayıt Ekranı:** `http://localhost:8080`
    - **Oyun Ekranı:** `http://localhost:8080/oyun.html`
-   - **Yönetici Paneli:** `http://localhost:8080/admin.html` *(Yönetici hesabı: kullanıcı adı `admin` · şifre `.env` içindeki `ADMIN_PASSWORD`; tanımlanmazsa `admin123`)*
+   - **Yönetici Paneli:** `http://localhost:8080/admin.html` *(Kullanıcı adı: `admin` · Şifre: `admin123`)*
+
+> **Akıllı Veritabanı Geçişi (MySQL + Gömülü H2):**
+> - Bilgisayarınızda MySQL açıksa ve `.env` tanımlıysa uygulama doğrudan **MySQL (`anadolu_yolculugu`)** veritabanını kullanır.
+> - MySQL kurulu/açık değilse veya `.env` oluşturulmamışsa uygulama hata vermez; otomatik olarak **yerleşik dosya tabanlı SQL veritabanını (`./veri/anadolu_yolculugu`)** devreye alır ve tüm kayıt/skor/mühür verilerini kalıcı olarak saklar.
+> - İsteğe bağlı olarak yerel MySQL bağlamak isterseniz `.env.example` dosyasını `.env` adıyla kopyalayıp `DB_PASSWORD` değerinizi yazabilirsiniz.
+
+### Seçenek B — Bulut Üzerinden Canlı Yayınlama (İndirmeden Oynama)
+
+Projede çok aşamalı [`Dockerfile`](Dockerfile) ve [`render.yaml`](render.yaml) yapılandırması hazırdır. Ücretsiz bir bulut serviste canlı web bağlantısı oluşturmak için:
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/MehmetMolo/Anadolu-yolculugu)
+
+- Yukarıdaki düğmeye tıklayarak (veya **Render / Railway** üzerinde `MehmetMolo/Anadolu-yolculugu` deposunu **Docker Web Service** olarak seçerek) hiçbir ek ortam değişkeni girmeden canlı oyun bağlantısı oluşturabilirsiniz.
 
 ---
 

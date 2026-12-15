@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: anadolu-yolculugu
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /
+    envVars:
+      - key: DB_MODE
+        value: h2
